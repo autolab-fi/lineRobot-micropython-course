@@ -100,6 +100,12 @@ def _student_route_matches(code, expected):
                     for target in node.targets:
                         if not isinstance(target, ast.Name): raise ValueError('Unsupported assignment')
                         values[target.id] = value
+                elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):
+                    old = values[node.target.id]
+                    value = number(node.value, values)
+                    if isinstance(node.op, ast.Add): values[node.target.id] = old + value
+                    elif isinstance(node.op, ast.Sub): values[node.target.id] = old - value
+                    else: raise ValueError('Unsupported augmented assignment')
                 elif isinstance(node, ast.For):
                     if not isinstance(node.target, ast.Name) or not isinstance(node.iter, ast.Call) or not isinstance(node.iter.func, ast.Name) or node.iter.func.id != 'range': raise ValueError('Unsupported loop')
                     args = [number(a, values) for a in node.iter.args]

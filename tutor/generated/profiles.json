@@ -689,7 +689,7 @@
           "lesson": "c6f582aef7c58a90e5c480885aceb913fc0c4a3eb88e582016123223c5d49f7b",
           "template": "278edf08c7deb153272d686adfb01c56b73ce5149eced958eb85e91be6f68071",
           "reference": "6ef8d1f7f554e8d45ef59dab34eca01a6b38e02e9196e2d77ab861a77fbcf77c",
-          "checker": "b15c0430ea4b0bd10e3ef2f4ae38788b045382cba1c105747262db7ea5d60107",
+          "checker": "fb64b4c64b547bc4f4e6020723ab4a43d51ab60ac88a350cd325893f05a55954",
           "simulation": "f4d8f2ac2596cbffda35c1b00d92fa255a9f6bfd3a9587a7bbd1004ba844d7cd",
           "simulation_reference": "60d77c0c2b756854a996cf6c29b981a2050c6d96f8d4a96272586326e2f03359"
         },
@@ -781,7 +781,7 @@
           "lesson": "9d1c32a886e8d0d21b6cea93b13c9b2a08f6f58fe4e51196a862ff41fb47e021",
           "template": "e253830a1690031639435281cb62b80bf386b98f3598b9cbbd302c590b757f6d",
           "reference": "7bd9b3b19801768a07eb34b434774db07d223d93fdce0fbdd820a2bff472e2a7",
-          "checker": "b15c0430ea4b0bd10e3ef2f4ae38788b045382cba1c105747262db7ea5d60107",
+          "checker": "fb64b4c64b547bc4f4e6020723ab4a43d51ab60ac88a350cd325893f05a55954",
           "simulation": "5e6c4f2d1cc7bb24a617019f978dbee8b496c26e99bc142a8703539daa23db7b"
         }
       },
@@ -874,7 +874,7 @@
           "lesson": "b289cabdb04d6ecca7c54a154f7323622a7ddf23097c2e0dfdf9ad663c4252e5",
           "template": "7f171a6553debc000c562b9f0c5d031d48e33302519277d13d804d40006dc45a",
           "reference": "756a18e0baa11f6e72cb25a09e638ebd2dc0d6d6ae8b63b4931dba103dfaff61",
-          "checker": "b15c0430ea4b0bd10e3ef2f4ae38788b045382cba1c105747262db7ea5d60107",
+          "checker": "fb64b4c64b547bc4f4e6020723ab4a43d51ab60ac88a350cd325893f05a55954",
           "simulation": "6ca0800a3841ee9a3746d0caf2e845dc5931fbffcb6cb88f92ad256bdc865716",
           "simulation_reference": "1491d07f106eb340f35facb4f669259433b965a3458ee5f4c5e3220e60f4dff7"
         },
@@ -886,7 +886,7 @@
       "assignment_full_text": "---\nindex: 11\nmodule: module_2\ntask: for_loops\nprevious: defining_functions\nnext: encoder_theory\n---\n\n# Mission 2.4 For Loops\n\n**Completion:** Pass **Check in simulator** or **Verify on robot**.\n\n## Objective\nLearn how to use **for** loops to create complex movement patterns by using the loop counter variable.\n\n![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)\n\n## Introduction\nIn the last mission, you created a function. If our goal was to drive in a square, we could achieve it by calling that previous function four times. But what if you need to repeat an action 100 times? Or what if you want each movement to be slightly faster or longer than the previous one?\n\nThis is where **For Loops** shine. They don't just repeat code; they provide a **counter**-a variable that updates itself automatically on every \"lap\" of the loop.\n\n## Theory\n\n### 1. Why Loops are Better than Repeated Calls\nIf you want to repeat a command, you could just copy-paste it. But:\n* **Scalability:** If you need to repeat something 100 times, a loop takes 2 lines, while copy-pasting takes 100.\n* **Flexibility:** Loops give you a \"counter\" variable (usually called `i`) that changes its value in every iteration.\n\n### 2. How the \"For\" Loop Works\nA `for` loop follows a specific structure in Python: `for variable in sequence:`. \n\n* **The Variable (`i`):** Think of `i` as a temporary \"container\". In every \"lap\" (iteration), Python takes the next number from your sequence and puts it into this container.\n* **The `range()` function:** This is what creates the list of numbers. By default, `range(5)` creates the sequence: `0, 1, 2, 3, 4`. \n* **The Body (Indentation):** Python uses indentation to know which commands belong to the loop. When the code reaches the last indented line, it jumps back to the top, updates `i` with the next number, and starts again.\n\n**Example of the counter in action:**\n```python\n# This loop will run 3 times\nfor i in range(3):\n    print(\"Starting lap number:\", i)\n    # Lap 1: i = 0\n    # Lap 2: i = 1\n    # Lap 3: i = 2\n```\n### 3. Advanced Range Control\nYou can give `range()` more instructions to control exactly how the counter `i` behaves:\n\n* **`range(stop)`**: Starts at 0, ends before the stop value.\n* **`range(start, stop)`**: Starts at a specific number. Example: `range(10, 13)` gives 10, 11, and 12.\n* **`range(start, stop, step)`**: Changes how much `i` increases each time. Example: `range(0, 10, 2)` gives 0, 2, 4, 6, and 8.\n\n### 4. Dynamic Behavior (Acceleration Example)\nImagine we want the robot to slowly speed up. We can use `i` to increase the power on every step:\n\n```python\nimport time\n\nfor i in range(10):\n    # Speed will grow: 10, 20, 30... 100\n    current_speed = (i + 1) * 10\n    robot.run_motors_speed(current_speed, current_speed)\n    time.sleep(0.5)\n\nrobot.stop()\n```\n\nHere, we wrote the command once, but because of `i`, the robot behaves differently every time the loop runs.\n\n## Assignment\nYour rover has been assigned to scan a landing site by driving in a **Square Spiral**. You must start from a large square and slowly \"wind\" inward toward the center.\n\n## Assignment: The Spiral Scan\nYour rover must scan the landing zone by driving in a **Square Spiral**. You will start with a wide perimeter and \"wind\" inward toward the center.\n\n**Requirements:**\n* **Initial Distance:** Start with a side length of **60 cm**.\n* **Step:** Decrease the distance by **5 cm** on every turn.\n* **Repetition:** Use a `for` loop to perform exactly **10 turns**.\n* **The Pattern:** Your distances should follow this sequence: 60, 55, 50, 45...\n* **Navigation:** Use `move_forward_distance()` and `turn_right_angle(90)`.\n\n**Hint:** Think about how the variable `i` grows (0, 1, 2...). You can use a mathematical formula involving `i` or overwrite your distance variable inside the loop. Both ways work!\n\n\n## Conclusion\nExcellent! You have moved from basic sequences to **algorithmic movement**. By using the loop counter, you can create any geometric pattern with just a few lines of code. Next, we will learn how to make the robot even smarter by using sensors called **Encoders** to measure distance based on actual wheel rotations!\n",
       "assignment_summary": "--- index: 11 module: module_2 task: for_loops previous: defining_functions next: encoder_theory --- # Mission 2.4 For Loops **Completion:** Pass **Check in simulator** or **Verify on robot**. ## Objective Learn how to use **for** loops to create complex movement patterns by using the loop counter variable. ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange) ## Introduction In the last mission, you created a function. If our goal was to drive in a square, we could achieve it by calling that previous function four times. But what if you need to repeat an action 100 times? Or what if you want each movement to be slightly faster or longer than the previous one? This is where **For Loops** shine. They don't just repeat code; they provide a **counter**-a variable that updates itself automatically on every \"lap\" of the loop. ## Theory ### 1. Why Loops are Better than Repeated Calls If you want to repeat a command, you could just copy-paste it. But: * **Scalability:** If you need to repeat something 100 times, a loop takes 2 lines, while copy-pasting takes 100. * **Flexibility:** Loops give you a \"counter\" variable (usually called `i`) that changes its value in every iteration. ### 2. How the \"For\" Loop Works A `for` loop follows a specific structure in Python: `for variable in sequence:`. * **The Variable (`i`):** Think of `i` as a temporary \"container\". In every \"lap\" (iteration), Python takes the next number from your sequence and puts it into this container. * **The `range()` function:** This is what creates the list of numbers. By default, `range(5)` creates the sequence: `0, 1, 2, 3, 4`. * **The Body (Indentation):** Python uses indentation to know which commands belong to the loop. When the code reaches the last indented line, it jumps back to the top, updates `i` with the next number, and starts again. **Example of the counter in action:** ### 3. Advanced Range Control You can give `range()` more instructions to control exactly how the coun",
       "reference_solution_text": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\nrobot = Robot()\nside = 60\nstep = 5\nw_time = 0.1\n\n\nfor i in range(0, 10):\n    robot.move_forward_distance(side)\n    robot.turn_right_angle(90)\n    time.sleep(w_time)\n    side -= step\n\nrobot.stop()\n",
-      "verification_summary": "Verification for lesson: For Loops / Drawing trajectory\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-10-08\", \"submissionId\": 22001, \"referenceSha256\": \"9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
+      "verification_summary": "Verify the ten-step shrinking spiral in source and camera observations.\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-11-29\", \"referenceSha256\": \"9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008\", \"validationType\": \"supervised run; no graded submission\", \"evidence\": \"docs/generated/HAMK_SENSOR_REVIEW_20261129.json\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
       "verification_rules": {
         "physical_start": {
           "xCm": 50,
@@ -896,16 +896,7 @@
             0
           ]
         },
-        "physical_checker_constants": {
-          "TASK_DURATION": 60,
-          "TRAJECTORY_COLOR": [
-            255,
-            0,
-            0
-          ],
-          "TRAJECTORY_WIDTH": 3,
-          "MIN_DIST_PX": 5
-        },
+        "physical_checker_constants": {},
         "simulator_checks": [
           {
             "type": "source-code",
@@ -1012,9 +1003,10 @@
         ],
         "physical_validation": {
           "status": "passed",
-          "date": "2026-10-08",
-          "submissionId": 22001,
-          "referenceSha256": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008"
+          "date": "2026-11-29",
+          "referenceSha256": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008",
+          "validationType": "supervised run; no graded submission",
+          "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
         },
         "starting_parameters": {},
         "execution_mode": "simulation-or-lab",
@@ -1026,18 +1018,20 @@
           "hidden test thresholds"
         ]
       },
-      "common_mistakes": [],
+      "common_mistakes": [
+        "Complete all ten shrinking sides and right turns; a loop running only once is incomplete. Different correct formulas and variable names are accepted. Physical verification also checks camera checkpoints, accumulated right turns and the final stop. Do not change the required distances or turn commands to compensate for lab calibration errors."
+      ],
       "repo_refs": {
         "context_manifest_schema": 1,
         "course_repo_url": "https://github.com/autolab-fi/lineRobot-micropython-course",
         "task_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_2/mission_2.4.md",
         "reference_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/solutions/module_2/for_loops_reference.py",
-        "guidance_updated": "2026-10-09",
+        "guidance_updated": "2026-11-29",
         "source_sha256": {
           "lesson": "2b7e7da682eb26508ba44c5a0fefffaae38dd706e9c387940a046c38e8824892",
           "template": "17a97c77073fd846a31dc94a5bab1a34efa03b4013271f22c960f6b0d111df87",
           "reference": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008",
-          "checker": "b15c0430ea4b0bd10e3ef2f4ae38788b045382cba1c105747262db7ea5d60107",
+          "checker": "fb64b4c64b547bc4f4e6020723ab4a43d51ab60ac88a350cd325893f05a55954",
           "simulation": "d3fbfddf609cdd6efaaaac43ee650a1376f630b4779c4af65e2e7b880db0cff3"
         }
       },
@@ -1149,7 +1143,7 @@
           "lesson": "999bd64724ea430d3d54763f956a1c89bc45f071606f9f1d7eb89ba13b4b2b2b",
           "template": "5aea25c810805e01e548d52c7d90933cf55abb71c4adb6eb5856fb94c16dccab",
           "reference": "10b923abeea5ff1886bd496c2408a502a0fd9e6412bb4fbc90a801d13c10a4c7",
-          "checker": "b15c0430ea4b0bd10e3ef2f4ae38788b045382cba1c105747262db7ea5d60107",
+          "checker": "fb64b4c64b547bc4f4e6020723ab4a43d51ab60ac88a350cd325893f05a55954",
           "simulation": "fae1e719240d57ed57d4fc2d8b6eef15c1d33b82f426bf5c3d61893f0bea63c7",
           "simulation_reference": "a00cb3db19c11ed5c8a88bab03509b0b5b5514f79ccca4660579f15a93abf233"
         },
@@ -1158,10 +1152,10 @@
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/verifications/module_2.py"
     },
     "intro_to_octoliner": {
-      "assignment_full_text": "---\nindex: 14\nmodule: module_3\ntask: intro_to_octoliner\nprevious: while_loops\nnext: conditional_logic\n---\n\n# Mission 3.1 Introduction to Octoliner Sensor\n\n**Completion:** Pass **Verify on robot**. The simulator is available for practice.\n\n## Objective\nUnderstand the working principle of Infrared (IR) line sensors, establish an I2C connection, and read data from a single central sensor.\n\n![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)\n\n## Introduction\nWelcome back, Recruit! Up to this point, your rover has been driving \"blind,\" relying entirely on internal motor encoders to estimate its position. But the lunar surface is unpredictable. To achieve true autonomy, the rover needs \"eyes\" to observe the ground beneath it.\n\nToday, we are activating the rover's primary optical system: the Octoliner sensor.\n\n## Theory\n\n### 1. How IR Sensors Work\nThe robot is equipped with an 8-channel line sensor connected via the I2C interface. \n\nThese sensors operate by emitting infrared light downward and detecting how much of it bounces back:\n* **White Surfaces:** A light surface reflects a significant amount of IR light back to the sensor. The sensor's circuitry registers this strong reflection as a **low** numerical value (around 50-80).\n* **Black Surfaces:** A dark surface absorbs most of the infrared light, resulting in a much lower reflection. The sensor detects very little reflection, which triggers a **high** numerical value in our system (around 800-1000).\n\n![IR Sensor Working](https://api.ondroid.org/media/courses/9/images/123f8500dcc54d8cbe40bdb87dc43ada.png)\n\nThis sharp difference in values is what allows the robot to differentiate between a black track and the surrounding floor.\n\n### 2. Establishing the Connection (I2C)\nBefore we can ask the sensor what it sees, we must establish a communication channel. The Octoliner communicates with the ESP32 microcontroller using a protocol called **I2C**. Think of I2C as the language the \"brain\" and the \"eyes\" use to talk to each other.\n\nTo set this up, we initialize the I2C bus with specific communication pins (`SCL` and `SDA`):\n\n```python\nimport machine\nfrom octoliner import Octoliner\nimport time\n\n# Initialize I2C with appropriate pins for your board\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000) \n\n# Create Octoliner instance (it has a default address of 42)\noctoliner = Octoliner()\n\n# Initialize Octoliner with the I2C interface\noctoliner.begin(i2c)\n\n# Set sensor sensitivity (0-255)\noctoliner.set_sensitivity(240)\n```\n\nNotice the `set_sensitivity(240)` command at the end of the setup. This adjusts how strongly the sensor reacts to infrared light on a scale from 0 to 255; you might need to tweak this number depending on the ambient lighting in your testing facility to get clear readings (For our conditions, a value of 240 usually works).\n\n### 3. Reading the Central Sensor\nWhile the Octoliner has an array of 8 sensors (indexed from 0 to 7), looking at all of them at once can be overwhelming. For now, we will focus solely on Sensor 3, which is located near the center of the rover.\n\nYou can get the numerical value from this specific sensor using the `analog_read(index)` function. It returns an analog value from 0 to 1023.\n\n## Assignment\nYour task is to activate the optical array and stream data from the central sensor back to Mission Control. Do not initiate any movement commands.\n\n**Requirements:**\n1. Import the necessary libraries (`machine`, `Octoliner`).\n2. Initialize the I2C connection and the `octoliner` object using the code snippet provided in the theory section.\n3. Read and print the value of Sensor 3.\n\n*Experiment:* Move the robot by hand and observe how the printed values differ on another surface.\n\n## Conclusion\nSensor array online! You have successfully established an I2C connection and retrieved raw optical data from the rover. You should now clearly see how the numerical values change depending on the surface.\n\nHowever, robots don't understand \"high numbers\" and \"low numbers\" inherently. In the next mission, we will learn how to use programming logic to make the robot stop exactly when it sees the line!\n",
+      "assignment_full_text": "---\nindex: 14\nmodule: module_3\ntask: intro_to_octoliner\nprevious: while_loops\nnext: conditional_logic\n---\n\n# Mission 3.1 Introduction to Octoliner Sensor\n\n**Completion:** Pass **Verify on robot**. The simulator is available for practice.\n\n## Objective\nUnderstand the working principle of Infrared (IR) line sensors, establish an I2C connection, and read data from a single central sensor.\n\n![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)\n\n## Introduction\nWelcome back, Recruit! Up to this point, your rover has been driving \"blind,\" relying entirely on internal motor encoders to estimate its position. But the lunar surface is unpredictable. To achieve true autonomy, the rover needs \"eyes\" to observe the ground beneath it.\n\nToday, we are activating the rover's primary optical system: the Octoliner sensor.\n\n## Theory\n\n### 1. How IR Sensors Work\nThe robot is equipped with an 8-channel line sensor connected via the I2C interface. \n\nThese sensors operate by emitting infrared light downward and detecting how much of it bounces back:\n* **White Surfaces:** A light surface reflects a significant amount of IR light back to the sensor. The sensor's circuitry registers this strong reflection as a **low** numerical value (around 50-80).\n* **Black Surfaces:** A dark surface absorbs most of the infrared light, resulting in a much lower reflection. The sensor detects very little reflection, which triggers a **high** numerical value in our system (around 800-1000).\n\n![IR Sensor Working](https://api.ondroid.org/media/courses/9/images/123f8500dcc54d8cbe40bdb87dc43ada.png)\n\nThis sharp difference in values is what allows the robot to differentiate between a black track and the surrounding floor.\n\n### 2. Establishing the Connection (I2C)\nBefore we can ask the sensor what it sees, we must establish a communication channel. The Octoliner communicates with the ESP32 microcontroller using a protocol called **I2C**. Think of I2C as the language the \"brain\" and the \"eyes\" use to talk to each other.\n\nTo set this up, we initialize the I2C bus with specific communication pins (`SCL` and `SDA`):\n\n```python\nimport machine\nfrom octoliner import Octoliner\nimport time\n\n# Initialize I2C with appropriate pins for your board\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000) \n\n# Create Octoliner instance (it has a default address of 42)\noctoliner = Octoliner()\n\n# Initialize Octoliner with the I2C interface\noctoliner.begin(i2c)\n\n# Set sensor sensitivity (0-255)\noctoliner.set_sensitivity(240)\n```\n\nNotice the `set_sensitivity(240)` command at the end of the setup. This adjusts how strongly the sensor reacts to infrared light on a scale from 0 to 255; you might need to tweak this number depending on the ambient lighting in your testing facility to get clear readings (For our conditions, a value of 240 usually works).\n\n### 3. Reading the Central Sensor\nWhile the Octoliner has an array of 8 sensors (indexed from 0 to 7), looking at all of them at once can be overwhelming. For now, we will focus solely on Sensor 3, which is located near the center of the rover.\n\nYou can get the numerical value from this specific sensor using the `analog_read(index)` function. It returns an analog value from 0 to 1023.\n\n## Assignment\nYour task is to activate the optical array and stream data from the central sensor back to Mission Control. Do not initiate any movement commands.\n\n**Requirements:**\n1. Import the necessary libraries (`machine`, `Octoliner`).\n2. Initialize the I2C connection and the `octoliner` object using the code snippet provided in the theory section.\n3. Read Sensor 3 using `octoliner.analog_read(3)` and print the returned value. Reading another channel or printing a made-up constant does not satisfy this task. You may print the number alone, or label it, for example `Sensor 3: 123` or `Sensor 3 value: 123` (123 here is only an example).\n\n*Experiment:* Move the robot by hand and observe how the printed values differ on another surface.\n\n## Conclusion\nSensor array online! You have successfully established an I2C connection and retrieved raw optical data from the rover. You should now clearly see how the numerical values change depending on the surface.\n\nHowever, robots don't understand \"high numbers\" and \"low numbers\" inherently. In the next mission, we will learn how to use programming logic to make the robot stop exactly when it sees the line!\n",
       "assignment_summary": "--- index: 14 module: module_3 task: intro_to_octoliner previous: while_loops next: conditional_logic --- # Mission 3.1 Introduction to Octoliner Sensor **Completion:** Pass **Verify on robot**. The simulator is available for practice. ## Objective Understand the working principle of Infrared (IR) line sensors, establish an I2C connection, and read data from a single central sensor. ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange) ## Introduction Welcome back, Recruit! Up to this point, your rover has been driving \"blind,\" relying entirely on internal motor encoders to estimate its position. But the lunar surface is unpredictable. To achieve true autonomy, the rover needs \"eyes\" to observe the ground beneath it. Today, we are activating the rover's primary optical system: the Octoliner sensor. ## Theory ### 1. How IR Sensors Work The robot is equipped with an 8-channel line sensor connected via the I2C interface. These sensors operate by emitting infrared light downward and detecting how much of it bounces back: * **White Surfaces:** A light surface reflects a significant amount of IR light back to the sensor. The sensor's circuitry registers this strong reflection as a **low** numerical value (around 50-80). * **Black Surfaces:** A dark surface absorbs most of the infrared light, resulting in a much lower reflection. The sensor detects very little reflection, which triggers a **high** numerical value in our system (around 800-1000). ![IR Sensor Working](https://api.ondroid.org/media/courses/9/images/123f8500dcc54d8cbe40bdb87dc43ada.png) This sharp difference in values is what allows the robot to differentiate between a black track and the surrounding floor. ### 2. Establishing the Connection (I2C) Before we can ask the sensor what it sees, we must establish a communication channel. The Octoliner communicates with the ESP32 microcontroller using a protocol called **I2C**. Think of I2C as the language the \"brain\" and the \"eyes\" use to talk",
       "reference_solution_text": "import machine\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(230)\n\nprint(f\"Sensor 3 : {octoliner.analog_read(3)}\")\nprint(f\"Sensor 4 : {octoliner.analog_read(4)}\")\n",
-      "verification_summary": "Verification for lesson: Introduction to Octoliner\nStudents must read sensor 3 or 4 using analog_read() and print the value.\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-10-09\", \"submissionId\": 22040, \"referenceSha256\": \"e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
+      "verification_summary": "Verification for lesson: Introduction to Octoliner\nStudents must read sensor 3 using analog_read() and print the value.\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-11-29\", \"referenceSha256\": \"e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9\", \"validationType\": \"supervised run; no graded submission\", \"evidence\": \"docs/generated/HAMK_SENSOR_REVIEW_20261129.json\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
       "verification_rules": {
         "physical_start": {
           "xCm": 100,
@@ -1176,13 +1170,8 @@
         },
         "simulator_checks": [
           {
-            "type": "sensor-read",
-            "sensor": "octoliner"
-          },
-          {
-            "type": "stdout-regex",
-            "pattern": "(?:^|[^\\w.\\-])(?:102[0-3]|10[01][0-9]|[1-9][0-9]{0,2}|0)(?=$|[^\\w.])",
-            "failureMessage": "Print the sensor value returned by octoliner.analog_read(3) or octoliner.analog_read(4). Reading the sensor without printing its value is not enough."
+            "type": "octoliner-reading-output",
+            "channel": 3
           },
           {
             "type": "program-finished"
@@ -1190,9 +1179,10 @@
         ],
         "physical_validation": {
           "status": "passed",
-          "date": "2026-10-09",
-          "submissionId": 22040,
-          "referenceSha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9"
+          "date": "2026-11-29",
+          "referenceSha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
+          "validationType": "supervised run; no graded submission",
+          "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
         },
         "starting_parameters": {},
         "execution_mode": "simulation-and-lab",
@@ -1204,19 +1194,21 @@
           "hidden test thresholds"
         ]
       },
-      "common_mistakes": [],
+      "common_mistakes": [
+        "Read and print the measured value from channel 3. Channel 4 alone does not satisfy the task. Accept a bare number or Sensor 3 / Sensor 3 value / S3 labels with a colon or equals sign."
+      ],
       "repo_refs": {
         "context_manifest_schema": 1,
         "course_repo_url": "https://github.com/autolab-fi/lineRobot-micropython-course",
         "task_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_3/mission_3.1.md",
         "reference_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/solutions/module_3/intro_to_octoliner_reference.py",
-        "guidance_updated": "2026-10-09",
+        "guidance_updated": "2026-11-29",
         "source_sha256": {
-          "lesson": "4ab2210a9b454f314067f72c28c6f945ae735b8cbe8fd73075ac9a1a0d1090fc",
+          "lesson": "b5bf3134aad88154832f72f4ea8c7fb480f4f7a401eee3bb19d1d34752276967",
           "template": "541309f9764cc6ff43b9711c3ecb72bb06cfcffaa723b81c78db9c27ad5e34c9",
           "reference": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
-          "simulation": "63c18d572c53aeb1cf0ceb4b3bf88e285296ffa70cebb9582c378f1e12505f98"
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
+          "simulation": "f03d67aa78a05e5617012855aefdf171a89014121f3d5ff1e2f6b7aacb50c5b6"
         }
       },
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/verifications/module_3.py"
@@ -1309,17 +1301,17 @@
           "lesson": "14836774b8a2b6d68ef0d2389cf6ee6416549f13cc1398133465734324eea670",
           "template": "7a46ce110ab5480c6e37a831e7071d123e7ab92739edc268c8223178037c5aa4",
           "reference": "40769d7e32d41f9259c7cb51823fff77422a46dc4d4fe3ccec86c9abbe2d635c",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
           "simulation": "4f6c28d3ec1281651e6405b3e960b2f272764561ea058df7ce31fa719bf4d69c"
         }
       },
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/verifications/module_3.py"
     },
     "processing_sensor_data": {
-      "assignment_full_text": "---\nindex: 16\nmodule: module_3\ntask: processing_sensor_data\nprevious: conditional_logic\nnext: reading_multiple_sensors\n---\n\n# Mission 3.3 Processing Sensor Data\n\n**Completion:** Pass **Check in simulator** or **Verify on robot**.\n\n## Objective\nLearn how to use comparison operators, understand Boolean values (`True`/`False`), and encapsulate threshold logic inside a custom Python function.\n\n![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)\n\n## Introduction\nIn the last mission, you hardcoded a specific number directly into your `if` statement to stop the robot. But what if the lighting conditions in the testing facility change? You would have to hunt through hundreds of lines of code to change that number everywhere! \n\nFurthermore, the robot's main navigation computer doesn't care if the sensor reads `245` or `12`. It only needs a simple answer: *\"Is there a line here? Yes or No?\"* Today, we will introduce Booleans and Comparison Operators to give our rover clear, binary answers.\n\n## Theory\n\n### 1. Variables as Thresholds\nA **threshold** is a specific numerical value that acts as a dividing line between two states (e.g., \"White Floor\" vs. \"Black Line\"). By storing this value in a variable at the very top of your program, you make your code easily adjustable.\n\n```python\n# If the lighting changes, you only change this ONE line at the top!\nTHRESHOLD = 200\n```\n\n### 2. Comparison Operators\nTo make decisions, Python needs to compare values. We do this using mathematical comparison operators:\n* `>` : Greater than\n* `<` : Less than\n* `>=` : Greater than or equal to\n* `<=` : Less than or equal to\n* `==` : Equal to. **(Important: Notice the double equals! A single `=` assigns a value to a variable, while `==` compares two values to see if they are the same).**\n\n### 3. Binary Decisions (Booleans)\nWhen Python compares two numbers (e.g., `50 < 100`), the result is always a special data type called a **Boolean**. A Boolean can only have one of two values: `True` (Yes) or `False` (No). *Note: In Python, these must always start with a capital letter!*\n\n### 4. Encapsulating Logic\nWe can build a custom function that reads a value, uses a comparison operator, and **returns** a Boolean. This separates the sensing from the acting. \n\nHere is an example of how this logic works for a collision system (do not copy this for your line sensor, this is just an example!):\n\n```python\nDANGER_DISTANCE = 10\n\ndef is_too_close(current_distance):\n    if current_distance < DANGER_DISTANCE:\n        return True   # Yes, it is too close!\n    else:\n        return False  # No, we are safe.\n```\nNow, whenever you need to know if the robot is about to crash, you simply call result = is_too_close(8)!\n\n## Assignment\nYour rover must perform an active scan of the lunar surface. Write a program that defines a scanning function, moves the rover forward in small steps, and prints an alert when it detects geological layers using the central sensors.\n\n**Requirements:**\n1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`. \n3. **The Scanning Loop:** Inside the function, create a `for` loop that repeats 15 times. In each iteration:\n    * Move the robot forward by the `distance` parameter.\n    * Read the values of **Sensor 3** and **Sensor 4**.\n    * Use an `if` statement to check if Sensor 3 is greater than the `threshold`. If true, print: `\"Sensor 3 : [value] Found geological layers!\"`.\n    * Do the same `if` check for Sensor 4.\n    * Add a small delay at the end of the loop iteration.\n4. **Execution:** At the bottom of your script, call your `detect_line()` function, passing in your `distance` and `threshold` variables.\n\n## Conclusion\nExcellent engineering! You have successfully built an active scanning algorithm. By combining movement commands, sensor readings, and comparison operators inside a single function, your rover can now map out specific features on the ground autonomously.\n\nIn the next mission, we will expand our logic to read the outer sensors, giving the rover full spatial awareness so it can follow a continuous path!\n",
+      "assignment_full_text": "---\nindex: 16\nmodule: module_3\ntask: processing_sensor_data\nprevious: conditional_logic\nnext: reading_multiple_sensors\n---\n\n# Mission 3.3 Processing Sensor Data\n\n**Completion:** Pass **Check in simulator** or **Verify on robot**.\n\n## Objective\nLearn how to use comparison operators, understand Boolean values (`True`/`False`), and encapsulate threshold logic inside a custom Python function.\n\n![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)\n\n## Introduction\nIn the last mission, you hardcoded a specific number directly into your `if` statement to stop the robot. But what if the lighting conditions in the testing facility change? You would have to hunt through hundreds of lines of code to change that number everywhere! \n\nFurthermore, the robot's main navigation computer doesn't care if the sensor reads `245` or `12`. It only needs a simple answer: *\"Is there a line here? Yes or No?\"* Today, we will introduce Booleans and Comparison Operators to give our rover clear, binary answers.\n\n## Theory\n\n### 1. Variables as Thresholds\nA **threshold** is a specific numerical value that acts as a dividing line between two states (e.g., \"White Floor\" vs. \"Black Line\"). By storing this value in a variable at the very top of your program, you make your code easily adjustable.\n\n```python\n# If the lighting changes, you only change this ONE line at the top!\nTHRESHOLD = 200\n```\n\n### 2. Comparison Operators\nTo make decisions, Python needs to compare values. We do this using mathematical comparison operators:\n* `>` : Greater than\n* `<` : Less than\n* `>=` : Greater than or equal to\n* `<=` : Less than or equal to\n* `==` : Equal to. **(Important: Notice the double equals! A single `=` assigns a value to a variable, while `==` compares two values to see if they are the same).**\n\n### 3. Binary Decisions (Booleans)\nWhen Python compares two numbers (e.g., `50 < 100`), the result is always a special data type called a **Boolean**. A Boolean can only have one of two values: `True` (Yes) or `False` (No). *Note: In Python, these must always start with a capital letter!*\n\n### 4. Encapsulating Logic\nWe can build a custom function that reads a value, uses a comparison operator, and **returns** a Boolean. This separates the sensing from the acting. \n\nHere is an example of how this logic works for a collision system (do not copy this for your line sensor, this is just an example!):\n\n```python\nDANGER_DISTANCE = 10\n\ndef is_too_close(current_distance):\n    if current_distance < DANGER_DISTANCE:\n        return True   # Yes, it is too close!\n    else:\n        return False  # No, we are safe.\n```\nNow, whenever you need to know if the robot is about to crash, you simply call result = is_too_close(8)!\n\n## Assignment\nYour rover must perform an active scan of the lunar surface. Write a program that defines a scanning function, moves the rover forward in small steps, and prints an alert when it detects geological layers using the central sensors.\n\n**Requirements:**\n1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`. \n2. **Starting settings:** Use `distance = 1` cm, `threshold = 900`, and Octoliner sensitivity `243`. The scan covers 15 cm in 15 steps. Print alerts only for measured values greater than 900. At least two readings above the threshold must be reported while crossing the marked layer.\n3. **The Scanning Loop:** Inside the function, create a `for` loop that repeats 15 times. In each iteration:\n    * Move the robot forward by the `distance` parameter.\n    * Read the values of **Sensor 3** and **Sensor 4**.\n    * Use an `if` statement to check if Sensor 3 is greater than the `threshold`. If true, print: `\"Sensor 3 : [value] Found geological layers!\"`.\n    * Do the same `if` check for Sensor 4.\n    * Add a delay of `0.1` seconds at the end of the loop iteration.\n\nFor diagnosis, you may print both measured values on every step. Reading timing and the starting pose can affect physical results; an extra delay before reading is not required.\n4. **Execution:** At the bottom of your script, call your `detect_line()` function, passing in your `distance` and `threshold` variables.\n\n## Conclusion\nExcellent engineering! You have successfully built an active scanning algorithm. By combining movement commands, sensor readings, and comparison operators inside a single function, your rover can now map out specific features on the ground autonomously.\n\nIn the next mission, we will expand our logic to read the outer sensors, giving the rover full spatial awareness so it can follow a continuous path!\n",
       "assignment_summary": "--- index: 16 module: module_3 task: processing_sensor_data previous: conditional_logic next: reading_multiple_sensors --- # Mission 3.3 Processing Sensor Data **Completion:** Pass **Check in simulator** or **Verify on robot**. ## Objective Learn how to use comparison operators, understand Boolean values (`True`/`False`), and encapsulate threshold logic inside a custom Python function. ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange) ## Introduction In the last mission, you hardcoded a specific number directly into your `if` statement to stop the robot. But what if the lighting conditions in the testing facility change? You would have to hunt through hundreds of lines of code to change that number everywhere! Furthermore, the robot's main navigation computer doesn't care if the sensor reads `245` or `12`. It only needs a simple answer: *\"Is there a line here? Yes or No?\"* Today, we will introduce Booleans and Comparison Operators to give our rover clear, binary answers. ## Theory ### 1. Variables as Thresholds A **threshold** is a specific numerical value that acts as a dividing line between two states (e.g., \"White Floor\" vs. \"Black Line\"). By storing this value in a variable at the very top of your program, you make your code easily adjustable. ### 2. Comparison Operators To make decisions, Python needs to compare values. We do this using mathematical comparison operators: * `>` : Greater than * `<` : Less than * `>=` : Greater than or equal to * `<=` : Less than or equal to * `==` : Equal to. **(Important: Notice the double equals! A single `=` assigns a value to a variable, while `==` compares two values to see if they are the same).** ### 3. Binary Decisions (Booleans) When Python compares two numbers (e.g., `50 < 100`), the result is always a special data type called a **Boolean**. A Boolean can only have one of two values: `True` (Yes) or `False` (No). *Note: In Python, these must always start with a capital letter!* ### 4. Encapsu",
-      "reference_solution_text": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\nrobot = Robot()\n\nsensi = 243\nthreshold = 900\ndist = 1\n\ndef detect_line(sensitivity, distance, threshold):\n    octoliner.set_sensitivity(sensitivity)\n    for i in range(15):\n        robot.move_forward_distance(distance)\n        sensor_3 = octoliner.analog_read(3)\n        sensor_4 = octoliner.analog_read(4)\n        if sensor_3 > threshold:\n            print(f\"Sensor 3 : {sensor_3} Found geological layers!\")\n        if sensor_4 > threshold:\n            print(f\"Sensor 4: {sensor_4} Found geological layers!\")\n        time.sleep(0.1)\n\ndetect_line(sensi, dist, threshold)\n",
-      "verification_summary": "Verification for lesson: Processing Sensor Data / Geological Layers\nStudents must move forward 15 times (1cm each), scan with sensors 3 and 4,\ndetect when values exceed threshold (900), and send a message containing\n\"Found geological layers!\" with the sensor values.\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-10-09\", \"submissionId\": 22042, \"referenceSha256\": \"b7b5dfb540565f89799612754b0830f024e036350f4d9fd60595cda9279ca8ae\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
+      "reference_solution_text": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\nrobot = Robot()\n\nsensi = 243\nthreshold = 900\ndist = 1\n\ndef detect_line(distance, threshold):\n    octoliner.set_sensitivity(sensi)\n    for i in range(15):\n        robot.move_forward_distance(distance)\n        sensor_3 = octoliner.analog_read(3)\n        sensor_4 = octoliner.analog_read(4)\n        if sensor_3 > threshold:\n            print(f\"Sensor 3 : {sensor_3} Found geological layers!\")\n        if sensor_4 > threshold:\n            print(f\"Sensor 4: {sensor_4} Found geological layers!\")\n        time.sleep(0.1)\n\ndetect_line(dist, threshold)\n",
+      "verification_summary": "Verification for lesson: Processing Sensor Data / Geological Layers\nStudents must move forward 15 times (1cm each), scan with sensors 3 and 4,\ndetect when values exceed threshold (900), and send a message containing\n\"Found geological layers!\" with the sensor values.\nHardware evidence: {\"status\": \"passed\", \"date\": \"2026-11-29\", \"referenceSha256\": \"f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2\", \"validationType\": \"supervised run; no graded submission\", \"evidence\": \"docs/generated/HAMK_SENSOR_REVIEW_20261129.json\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
       "verification_rules": {
         "physical_start": {
           "xCm": 85,
@@ -1331,7 +1323,7 @@
         },
         "physical_checker_constants": {
           "TASK_DURATION": 20,
-          "SENSOR_THRESHOLD": 800,
+          "SENSOR_THRESHOLD": 900,
           "MIN_DETECTIONS": 2,
           "MINERAL_POS": [
             860,
@@ -1362,8 +1354,7 @@
               {
                 "name": "detect_line",
                 "parameterCounts": [
-                  2,
-                  3
+                  2
                 ]
               }
             ],
@@ -1394,11 +1385,18 @@
         ],
         "physical_validation": {
           "status": "passed",
-          "date": "2026-10-09",
-          "submissionId": 22042,
-          "referenceSha256": "b7b5dfb540565f89799612754b0830f024e036350f4d9fd60595cda9279ca8ae"
+          "date": "2026-11-29",
+          "referenceSha256": "f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2",
+          "validationType": "supervised run; no graded submission",
+          "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
         },
-        "starting_parameters": {},
+        "starting_parameters": {
+          "distanceCm": 1,
+          "iterations": 15,
+          "threshold": 900,
+          "sensitivity": 243,
+          "delayAfterScanSeconds": 0.1
+        },
         "execution_mode": "simulation-or-lab",
         "completion_requires": "successful simulator OR physical verification",
         "simulator_limitations": "Simulated RGB samples do not reproduce all HAMK illumination/tape overlap. Timed motor motion and reset behavior need physical validation.",
@@ -1408,19 +1406,21 @@
           "hidden test thresholds"
         ]
       },
-      "common_mistakes": [],
+      "common_mistakes": [
+        "Use detect_line(distance, threshold) with two parameters. Move 1 cm on each of 15 iterations, read both central sensors and print measured above-900 alerts. Extra delay before reading is not mandatory. Diagnostic printing is allowed; do not substitute constants for readings."
+      ],
       "repo_refs": {
         "context_manifest_schema": 1,
         "course_repo_url": "https://github.com/autolab-fi/lineRobot-micropython-course",
         "task_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_3/mission_3.3.md",
         "reference_url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/solutions/module_3/processing_sensor_data_reference.py",
-        "guidance_updated": "2026-10-09",
+        "guidance_updated": "2026-11-29",
         "source_sha256": {
-          "lesson": "2e3d8b427a3570e0e8eb21de40f0a8609d83bf53121b3791b2b0f012beab0afc",
-          "template": "54194137fed66b8d29755871685bd54ba0ebbba80ede393e789ae7090486828d",
-          "reference": "b7b5dfb540565f89799612754b0830f024e036350f4d9fd60595cda9279ca8ae",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
-          "simulation": "7f086b6a6e288de18e445921d1357e87f6fec25d532815988c81698044452dce"
+          "lesson": "81b3625908674f4a295a447133ffce27e721bf76c7a4010030310e5f05eb4e1e",
+          "template": "8f70b527d05efe257b492207d2c6a24977394c81e99f3a58c58d95a5fce66567",
+          "reference": "f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2",
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
+          "simulation": "8bf3bb01479e700cf47ca3171f708a8e21de175ccad464be4d6431254f5de9dc"
         }
       },
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/verifications/module_3.py"
@@ -1539,7 +1539,7 @@
           "lesson": "ffad167272cfe50ad08098b41e1ad430ba11e3f472e4c08fa9613fd8d08e5d34",
           "template": "a822831e4e5557a5d2d69bbf943e05f6bafaf260ec4de456bc4e4224b9cb0ea4",
           "reference": "d71244d486f5bd7d9c0743181b2f31f5d02fafab3ddc3b9e8612ebc323938b6c",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
           "simulation": "daed13ff4807a355e14a177c0e26b17ebe1d917943fba2c14d13e78f0145291c"
         }
       },
@@ -1673,7 +1673,7 @@
           "lesson": "2c2885a29d304b23b669583f1f34a7b8617d529b6662fa50e34de2610639aea7",
           "template": "1b9de6d33e5ea58b4e1407ca7c58766394e3050db1581d30bba2bf58bf6b80ce",
           "reference": "65e92bec26d107cc0fc7f45e10d293b569be55d061b4677579dc4204862ff296",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
           "simulation": "61f75258bf3cc3c7888d21704b35426bd57fdd0a5197aed842cf535902ead140"
         }
       },
@@ -1796,7 +1796,7 @@
           "lesson": "9c35f3795aa771adec4a9a2a231a323a5b7fb538d646ba2617f07ec0e599cbef",
           "template": "7c81475bbc491005570631404da2cad43de835cd5a4fc9baeabdabf369819cbf",
           "reference": "b4213714a0eba0e56fd562dae2bd37d13320fed54705b3477c39fb73d3634e08",
-          "checker": "4da9920af77a88c31d5ef22b6fe266072d7b85b6aaa1257538226d3ed25de43f",
+          "checker": "9d4c43a402563cafba7bdf0393845b9e0f6a446cdbb7047262adf2538336afd4",
           "simulation": "f197aa6dd7b390b040afd3fd95f8d5fdc8c140524dd9d013f545af1d65a76b42"
         }
       },

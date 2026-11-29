@@ -1,0 +1,622 @@
+{
+  "date": "2026-11-29",
+  "course": 9,
+  "validationType": "supervised physical runs without student submissions or grade writes",
+  "diagnostic": [
+    {
+      "time": 1795972391.6989608,
+      "kind": "trial_complete",
+      "name": "baseline-0",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 2 valid mineral detections at correct location (out of 2 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 4,
+        "detections_above_threshold": 2,
+        "valid_position_detections": 2,
+        "mineral_display_until": 1795972382.2221987,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        93.5759090909091,
+        63.673181818181824,
+        2.7702157972001658
+      ]
+    },
+    {
+      "time": 1795972422.1872358,
+      "kind": "trial_complete",
+      "name": "pause-0",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 8,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972413.0686324,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        95.19227272727274,
+        63.55772727272728,
+        1.8778774472853854
+      ]
+    },
+    {
+      "time": 1795972452.787292,
+      "kind": "trial_complete",
+      "name": "logging-0",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 8,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972443.2997873,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        94.55727272727273,
+        63.21136363636364,
+        -0.9240453527727652
+      ]
+    },
+    {
+      "time": 1795972482.2802014,
+      "kind": "trial_complete",
+      "name": "baseline-1",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 8,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972472.888431,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        94.49954545454545,
+        63.38454545454546,
+        1.9091524329963931
+      ]
+    },
+    {
+      "time": 1795972512.5710459,
+      "kind": "trial_complete",
+      "name": "pause-1",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 8,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972503.2813556,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        95.59636363636365,
+        63.38454545454546,
+        1.847610265994632
+      ]
+    },
+    {
+      "time": 1795972542.069191,
+      "kind": "trial_complete",
+      "name": "logging-1",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "total_readings": 8,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972532.1655133,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        94.96136363636364,
+        63.21136363636364,
+        0.0
+      ]
+    }
+  ],
+  "finalPhysicalCases": [
+    {
+      "time": 1795973255.2269254,
+      "kind": "trial_complete",
+      "name": "spiral-reference",
+      "result": {
+        "success": true,
+        "score": 100,
+        "description": "All ten spiral checkpoints and final turn confirmed. | Score: 100"
+      },
+      "data": {},
+      "after": [
+        82.83863636363637,
+        65.405,
+        -149.67639313745005
+      ]
+    },
+    {
+      "time": 1795973333.9162054,
+      "kind": "trial_complete",
+      "name": "spiral-formula",
+      "result": {
+        "success": true,
+        "score": 100,
+        "description": "All ten spiral checkpoints and final turn confirmed. | Score: 100"
+      },
+      "data": {},
+      "after": [
+        85.89818181818183,
+        61.99909090909091,
+        -152.1985412200659
+      ]
+    },
+    {
+      "time": 1795973367.3916173,
+      "kind": "trial_complete",
+      "name": "spiral-one-turn",
+      "result": {
+        "success": false,
+        "score": 0,
+        "description": "Use a for loop for all ten sides (60, 55, ... 15 cm), each followed by a right 90-degree turn."
+      },
+      "data": {},
+      "after": [
+        107.25727272727273,
+        32.846818181818186,
+        92.72631099390628
+      ]
+    },
+    {
+      "time": 1795972759.9302928,
+      "kind": "trial_complete",
+      "name": "sensor-reference",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Sensor readings received: S3=47, S4=50 | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "code_valid": true,
+        "channels": [
+          3,
+          4
+        ],
+        "sensor_3": 47,
+        "sensor_4": 50
+      },
+      "after": [
+        99.23318181818182,
+        58.82409090909091,
+        1.8778774472853854
+      ]
+    },
+    {
+      "time": 1795972776.5201414,
+      "kind": "trial_complete",
+      "name": "sensor-friendly-label",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Sensor readings received: S3=61, S4=70 | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "code_valid": true,
+        "channels": [
+          3,
+          4
+        ],
+        "sensor_3": 61,
+        "sensor_4": 70
+      },
+      "after": [
+        99.23318181818182,
+        58.82409090909091,
+        1.8778774472853854
+      ]
+    },
+    {
+      "time": 1795972793.0129175,
+      "kind": "trial_complete",
+      "name": "sensor-wrong-channel",
+      "result": {
+        "success": false,
+        "description": "Code missing: analog_read(3) and print its value | Score: 0",
+        "score": 0
+      },
+      "data": {
+        "code_valid": false,
+        "channels": [
+          4
+        ],
+        "sensor_3": null,
+        "sensor_4": null
+      },
+      "after": [
+        99.23318181818182,
+        58.82409090909091,
+        1.8778774472853854
+      ]
+    },
+    {
+      "time": 1795972824.5073054,
+      "kind": "trial_complete",
+      "name": "scan-reference",
+      "result": {
+        "success": true,
+        "description": "You are amazing! Found 4 valid mineral detections at correct location (out of 4 total triggers) | Score: 100",
+        "score": 100
+      },
+      "data": {
+        "code_valid": true,
+        "start_position": [
+          "85.725",
+          "62.403183"
+        ],
+        "max_displacement": 8.544420213663386,
+        "total_readings": 4,
+        "detections_above_threshold": 4,
+        "valid_position_detections": 4,
+        "mineral_display_until": 1795972815.1035457,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        94.15318181818182,
+        62.57636363636364,
+        0.9240453527727652
+      ]
+    },
+    {
+      "time": 1795972855.515281,
+      "kind": "trial_complete",
+      "name": "scan-missing-channel",
+      "result": {
+        "success": false,
+        "description": "Define and call detect_line(distance, threshold): 15 forward steps of 1 cm, read and report both sensors using conditions. | Score: 0",
+        "score": 0
+      },
+      "data": {
+        "code_valid": false,
+        "start_position": [
+          "85.78273",
+          "62.807274"
+        ],
+        "max_displacement": 8.774733630996987,
+        "total_readings": 3,
+        "detections_above_threshold": 3,
+        "valid_position_detections": 3,
+        "mineral_display_until": 1795972845.8133166,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        94.49954545454545,
+        62.865,
+        -0.9391909457355325
+      ]
+    },
+    {
+      "time": 1795972885.6046484,
+      "kind": "trial_complete",
+      "name": "scan-constant-reports",
+      "result": {
+        "success": false,
+        "description": "Define and call detect_line(distance, threshold): 15 forward steps of 1 cm, read and report both sensors using conditions. | Score: 0",
+        "score": 0
+      },
+      "data": {
+        "code_valid": false,
+        "start_position": [
+          "85.725",
+          "62.980453"
+        ],
+        "max_displacement": 0.08164215453283075,
+        "total_readings": 2,
+        "detections_above_threshold": 2,
+        "valid_position_detections": 2,
+        "mineral_display_until": 1795972868.60427,
+        "mineral_target_x": 892,
+        "mineral_target_y": 532,
+        "mineral_icon_x": 860,
+        "mineral_icon_y": 500
+      },
+      "after": [
+        85.66727272727273,
+        63.03818181818182,
+        -1.818302964451732
+      ]
+    }
+  ],
+  "simulator": {
+    "schemaVersion": 1,
+    "containsSourceCode": false,
+    "taskCount": 3,
+    "caseCount": 16,
+    "results": [
+      {
+        "taskId": "for_loops",
+        "variant": "spiral-reference",
+        "sha256": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "for_loops",
+        "variant": "spiral-one-turn",
+        "sha256": "a12293123bffdbac8e10ce12a0f9846a73202feda769f39aa22a6e8505a74803",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "navigation-sequence",
+            "passed": false,
+            "reason": "Movement and turn commands do not match the required route",
+            "actual": "move 60.0cm, turn -90°",
+            "expected": "move 60cm, turn -90°, move 55cm, turn -90°, move 50cm, turn -90°, move 45cm, turn -90°, move 40cm, turn -90°, move 35cm, turn -90°, move 30cm, turn -90°, move 25cm, turn -90°, move 20cm, turn -90°, move 15cm, turn -90°"
+          }
+        ]
+      },
+      {
+        "taskId": "intro_to_octoliner",
+        "variant": "sensor-reference",
+        "sha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "intro_to_octoliner",
+        "variant": "sensor-friendly-label",
+        "sha256": "418734e4b035d8cceaceba37b45680cc8d12d7fd62c2e74ef5a77a6e7bf3aa0a",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "intro_to_octoliner",
+        "variant": "sensor-wrong-channel",
+        "sha256": "9c5f7cc96eb6a88077fd1c787704eff9fa0f6c68fe6344dfafd88854cea96593",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "octoliner-reading-output",
+            "passed": false,
+            "reason": "Read sensor 3 and print its measured value",
+            "actual": "0 reads",
+            "expected": "matching measurement and output"
+          }
+        ]
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "scan-reference",
+        "sha256": "f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "scan-missing-channel",
+        "sha256": "c008ade4c3820dc656d4b9c8ce26d76fe994c43731f0689bf522400ef43925b2",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "octoliner-scan",
+            "passed": false,
+            "reason": "Read both required sensors in every scan and print real above-threshold detections",
+            "actual": "15/0 reads, 1 reported detections",
+            "expected": "15 reads per channel, 2 detections"
+          }
+        ]
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "scan-constant-reports",
+        "sha256": "63dbeb270d580be7532fb4cb42b65ef82cb0225273da4a920d49f118d0e28ba8",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "source-code",
+            "passed": false,
+            "reason": "missing methods: move_forward_distance, analog_read, set_sensitivity; missing features: int-assignment, for-loop, if-statement; missing functions: detect_line; functions not called: detect_line"
+          },
+          {
+            "type": "repeated-move-distance",
+            "passed": false,
+            "reason": "Move exactly 15 times by 1cm",
+            "actual": "0 moves: ",
+            "expected": "15 × 1cm"
+          },
+          {
+            "type": "octoliner-scan",
+            "passed": false,
+            "reason": "Read both required sensors in every scan and print real above-threshold detections",
+            "actual": "0/0 reads, 0 reported detections",
+            "expected": "15 reads per channel, 2 detections"
+          }
+        ]
+      },
+      {
+        "taskId": "for_loops",
+        "variant": "for_loops-empty",
+        "sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "source-code",
+            "passed": false,
+            "reason": "missing methods: move_forward_distance, turn_right_angle, stop; missing features: for-loop"
+          },
+          {
+            "type": "navigation-sequence",
+            "passed": false,
+            "reason": "Movement and turn commands do not match the required route",
+            "actual": "",
+            "expected": "move 60cm, turn -90°, move 55cm, turn -90°, move 50cm, turn -90°, move 45cm, turn -90°, move 40cm, turn -90°, move 35cm, turn -90°, move 30cm, turn -90°, move 25cm, turn -90°, move 20cm, turn -90°, move 15cm, turn -90°"
+          },
+          {
+            "type": "robot-stopped",
+            "passed": false,
+            "reason": "Program must call robot.stop()"
+          }
+        ]
+      },
+      {
+        "taskId": "for_loops",
+        "variant": "for_loops-renamed",
+        "sha256": "55bf6353213535515575819fa58f4dde5c89e361247c607f200d17d66f7eb184",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "intro_to_octoliner",
+        "variant": "intro_to_octoliner-empty",
+        "sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "octoliner-reading-output",
+            "passed": false,
+            "reason": "Read sensor 3 and print its measured value",
+            "actual": "0 reads",
+            "expected": "matching measurement and output"
+          }
+        ]
+      },
+      {
+        "taskId": "intro_to_octoliner",
+        "variant": "intro_to_octoliner-renamed",
+        "sha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "processing_sensor_data-empty",
+        "sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "source-code",
+            "passed": false,
+            "reason": "missing methods: move_forward_distance, analog_read, set_sensitivity; missing features: int-assignment, for-loop, if-statement, print; missing functions: detect_line; functions not called: detect_line"
+          },
+          {
+            "type": "repeated-move-distance",
+            "passed": false,
+            "reason": "Move exactly 15 times by 1cm",
+            "actual": "0 moves: ",
+            "expected": "15 × 1cm"
+          },
+          {
+            "type": "octoliner-scan",
+            "passed": false,
+            "reason": "Read both required sensors in every scan and print real above-threshold detections",
+            "actual": "0/0 reads, 0 reported detections",
+            "expected": "15 reads per channel, 2 detections"
+          }
+        ]
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "processing_sensor_data-renamed",
+        "sha256": "f40d4324fb7be651279ae69958e84c67ef569f8dd2567298c89f10c1208efcbd",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "for_loops",
+        "variant": "spiral-formula",
+        "sha256": "4ba69abc6ef21e06c568d9360c4f1dbd392900d090ed665720fae37c597cf68d",
+        "expected": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "taskId": "processing_sensor_data",
+        "variant": "scan-one-step",
+        "sha256": "5edddc99f97ef4e4a626baea327ff4bc2a61d03031ca3b9a38be8a6f4f26ba77",
+        "expected": false,
+        "passed": false,
+        "failures": [
+          {
+            "type": "repeated-move-distance",
+            "passed": false,
+            "reason": "Move exactly 15 times by 1cm",
+            "actual": "1 moves: 1.0cm",
+            "expected": "15 × 1cm"
+          },
+          {
+            "type": "octoliner-scan",
+            "passed": false,
+            "reason": "Read both required sensors in every scan and print real above-threshold detections",
+            "actual": "1/1 reads, 0 reported detections",
+            "expected": "15 reads per channel, 2 detections"
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Physical output provenance uses static source analysis and student MQTT output, not independent firmware sensor attestation.",
+    "Processing scan reference passed all six diagnostic comparisons; historical zero-trigger cause remains unresolved.",
+    "Initial spiral experiments exposed overly strict final-heading/final-position criteria and a camera angle sign error; these were corrected before release."
+  ],
+  "referenceHashes": {
+    "for_loops": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008",
+    "intro_to_octoliner": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
+    "processing_sensor_data": "f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2"
+  }
+}

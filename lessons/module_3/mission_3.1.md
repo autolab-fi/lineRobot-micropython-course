@@ -69,7 +69,7 @@ Your task is to activate the optical array and stream data from the central sens
 **Requirements:**
 1. Import the necessary libraries (`machine`, `Octoliner`).
 2. Initialize the I2C connection and the `octoliner` object using the code snippet provided in the theory section.
-3. Read and print the value of Sensor 3.
+3. Read Sensor 3 using `octoliner.analog_read(3)` and print the returned value. Reading another channel or printing a made-up constant does not satisfy this task. You may print the number alone, or label it, for example `Sensor 3: 123` or `Sensor 3 value: 123` (123 here is only an example).
 
 *Experiment:* Move the robot by hand and observe how the printed values differ on another surface.
 

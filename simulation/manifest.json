@@ -66,7 +66,7 @@
     },
     "intro_to_octoliner": {
       "mode": "simulation-and-lab",
-      "checks": [{ "type": "sensor-read", "sensor": "octoliner" }, { "type": "stdout-regex", "pattern": "(?:^|[^\\w.\\-])(?:102[0-3]|10[01][0-9]|[1-9][0-9]{0,2}|0)(?=$|[^\\w.])", "failureMessage": "Print the sensor value returned by octoliner.analog_read(3) or octoliner.analog_read(4). Reading the sensor without printing its value is not enough." }, { "type": "program-finished" }]
+      "checks": [{ "type": "octoliner-reading-output", "channel": 3 }, { "type": "program-finished" }]
     },
     "conditional_logic": {
       "mode": "simulation-or-lab",
@@ -74,7 +74,7 @@
     },
     "processing_sensor_data": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["move_forward_distance", "analog_read", "set_sensitivity"], "requiredFeatures": ["int-assignment", "for-loop", "if-statement", "print"], "requiredFunctions": [{ "name": "detect_line", "parameterCounts": [2, 3] }], "requiredFunctionCalls": ["detect_line"] }, { "type": "repeated-move-distance", "distanceCm": 1, "count": 15, "toleranceCm": 0.2 }, { "type": "octoliner-scan", "channels": [3, 4], "minimumReadsPerChannel": 15, "threshold": 900, "minimumDetections": 2, "outputText": "Found geological layers!" }, { "type": "program-finished" }]
+      "checks": [{ "type": "source-code", "requiredMethods": ["move_forward_distance", "analog_read", "set_sensitivity"], "requiredFeatures": ["int-assignment", "for-loop", "if-statement", "print"], "requiredFunctions": [{ "name": "detect_line", "parameterCounts": [2] }], "requiredFunctionCalls": ["detect_line"] }, { "type": "repeated-move-distance", "distanceCm": 1, "count": 15, "toleranceCm": 0.2 }, { "type": "octoliner-scan", "channels": [3, 4], "minimumReadsPerChannel": 15, "threshold": 900, "minimumDetections": 2, "outputText": "Found geological layers!" }, { "type": "program-finished" }]
     },
     "sequential_navigation": {
       "mode": "simulation-or-lab",

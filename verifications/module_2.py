@@ -533,78 +533,69 @@ def defining_functions(robot, image, td: dict, user_code=None):
 # 2.4 for loops
 
 def for_loops(robot, image, td: dict, user_code=None):
-    """Verification for lesson: For Loops / Drawing trajectory"""
-
-    TASK_DURATION = 60
-    TRAJECTORY_COLOR = (255, 0, 0)
-    TRAJECTORY_WIDTH = 3
-
-    result = {
-        "success": True,
-        "description": "You are amazing! The Robot has completed the assignment",
-        "score": 100
-    }
-    text = "Not recognized"
-
-    image = robot.draw_info(image)
-
+    """Verify the ten-step shrinking spiral in source and camera observations."""
+    if __package__:
+        from .module_11 import _student_route_matches
+        from .camera_geometry import route_targets
+    else:
+        from module_11 import _student_route_matches
+        from camera_geometry import route_targets
+    if td and td.get('final_result') is not None:
+        return image, td, td['final_text'], td['final_result'].copy()
+    now = time.time()
     if not td:
-        lines = user_code.split('\n') if user_code else []
-        active_lines = [line.split('#')[0] for line in lines]
-        active_code = '\n'.join(active_lines)
-        code_valid = 'for' in active_code
-
-        td = {
-            "start_time": time.time(),
-            "end_time": time.time() + 60,
-            "data": {
-                "code_valid": code_valid,
-            },
-            "trajectory": []
-        }
-
-    if not td["data"]["code_valid"]:
-        text = "No for loop detected in code"
-
-    # trajectory tracking
+        expected = [(kind, value) for distance in range(60, 10, -5)
+                    for kind, value in [('move', distance), ('turn', 90)]]
+        try:
+            has_loop = any(isinstance(n, ast.For) for n in ast.walk(ast.parse(user_code or '')))
+        except SyntaxError:
+            has_loop = False
+        td = {'end_time': now + 60, 'code_valid': has_loop and _student_route_matches(user_code or '', expected),
+              'targets': None, 'reached': 0, 'last_seen': None, 'settled_since': None,
+              'previous': None, 'start_heading': None, 'previous_heading': None, 'turn_degrees': 0.0}
     info = robot.get_info()
-    robot_position_px = info["position_px"]
-    robot_position = info["position"]
-
-    MIN_DIST_PX = 5   # only record a new point if robot moved at least this many pixels
-
-    if robot_position is not None:
-        if len(td["trajectory"]) == 0:
-            td["trajectory"].append(robot_position_px)
-        else:
-            last = td["trajectory"][-1]
-            dx = robot_position_px[0] - last[0]
-            dy = robot_position_px[1] - last[1]
-            if (dx**2 + dy**2) ** 0.5 >= MIN_DIST_PX:
-                td["trajectory"].append(robot_position_px)
-        text = f'Robot position: x: {robot_position[0]:0.1f} y: {robot_position[1]:0.1f}'
-
-    if len(td["trajectory"]) > 0:
-        draw_trajectory(image, td["trajectory"], TRAJECTORY_COLOR, TRAJECTORY_WIDTH, True)
-
-    msg = robot.get_msg()
-    if msg is not None:
-        text = f"Message received: {msg}"
-
-    # timeout / final verdict
-    if td["end_time"] - time.time() < 1:
-        if not td["data"]["code_valid"]:
-            result["success"] = False
-            result["score"] = 0
-            result["description"] = "No for loop found in code | Score: 0"
-            text = "No for loop detected."
-        else:
-            result["success"] = True
-            result["score"] = 100
-            result["description"] = "You are amazing! The Robot has completed the assignment | Score: 100"
-            text = "Trajectory complete!"
-
-    return image, td, text, result
+    position = info.get('position')
+    if td['targets'] is None and position is not None:
+        route = [step for distance in range(60, 10, -5)
+                 for step in [{'forward': distance, 'backward': 0}, [{'left': 0, 'right': 90}]]]
+        targets = route_targets(info, route)
+        if targets is not None:
+            td['targets'] = targets[::-1]
+            td['start_heading'] = robot.compute_angle_x()
+    if position is not None:
+        td['last_seen'] = now
+        if td['targets'] and td['reached'] < 10:
+            target = td['targets'][td['reached']]
+            if math.dist(position, target) <= 8:
+                td['reached'] += 1
+        if td['previous'] is None or math.dist(position, td['previous']) > .5:
+            td['settled_since'] = now
+        td['previous'] = tuple(position)
+    final_heading = robot.compute_angle_x() if position is not None else None
+    if final_heading is not None:
+        if td['previous_heading'] is not None:
+            # compute_angle_x grows counter-clockwise; right turns decrease it.
+            td['turn_degrees'] -= (final_heading - td['previous_heading'] + 180) % 360 - 180
+        td['previous_heading'] = final_heading
+    # Ten open-loop 90-degree turns accumulate physical error. A 45-degree margin
+    # separates ten completed quarter turns from a missing quarter turn.
+    heading_ok = abs(td['turn_degrees'] - 900) <= 45
+    complete = (td['reached'] == 10 and position is not None
+                and heading_ok
+                and td['settled_since'] is not None and now - td['settled_since'] >= 1)
+    text = f"Spiral checkpoints: {td['reached']}/10; total right turn: {td['turn_degrees']:.0f}/900 degrees"
+    # The worker interprets success=False as terminal; keep observing until deadline.
+    result = {'success': True, 'score': 100, 'description': text}
+    if not td['code_valid']:
+        result.update(success=False, score=0)
+        result['description'] = 'Use a for loop for all ten sides (60, 55, ... 15 cm), each followed by a right 90-degree turn.'
+    elif complete:
+        result = {'success': True, 'score': 100, 'description': 'All ten spiral checkpoints and final turn confirmed. | Score: 100'}
+    if now >= td['end_time'] - 1:
+        if not complete:
+            result.update(success=False, score=0)
+        td['final_result'] = result.copy(); td['final_text'] = text
+    return robot.draw_info(image), td, text, result
 
 
 # 2.5 encoder theory

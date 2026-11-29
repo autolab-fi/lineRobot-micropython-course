@@ -109,27 +109,51 @@
     },
     "intro_to_octoliner": {
       "reference": "solutions/module_3/intro_to_octoliner_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-11-29",
       "physicalValidation": {
+        "status": "passed",
+        "date": "2026-11-29",
+        "referenceSha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9",
+        "validationType": "supervised run; no graded submission",
+        "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
+      },
+      "commonMistakes": [
+        "Read and print the measured value from channel 3. Channel 4 alone does not satisfy the task. Accept a bare number or Sensor 3 / Sensor 3 value / S3 labels with a colon or equals sign."
+      ],
+      "parameters": {},
+      "priorPhysicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22040,
         "referenceSha256": "e29850b05248a178f671e3dbf3eda03278bbef573b77d82fea86492d61a7f4a9"
-      },
-      "commonMistakes": [],
-      "parameters": {}
+      }
     },
     "processing_sensor_data": {
       "reference": "solutions/module_3/processing_sensor_data_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-11-29",
       "physicalValidation": {
+        "status": "passed",
+        "date": "2026-11-29",
+        "referenceSha256": "f11ad6e42aba1886735c4bb250b3149a4b15fece43825079f8be94672e7774e2",
+        "validationType": "supervised run; no graded submission",
+        "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
+      },
+      "commonMistakes": [
+        "Use detect_line(distance, threshold) with two parameters. Move 1 cm on each of 15 iterations, read both central sensors and print measured above-900 alerts. Extra delay before reading is not mandatory. Diagnostic printing is allowed; do not substitute constants for readings."
+      ],
+      "parameters": {
+        "distanceCm": 1,
+        "iterations": 15,
+        "threshold": 900,
+        "sensitivity": 243,
+        "delayAfterScanSeconds": 0.1
+      },
+      "priorPhysicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22042,
         "referenceSha256": "b7b5dfb540565f89799612754b0830f024e036350f4d9fd60595cda9279ca8ae"
-      },
-      "commonMistakes": [],
-      "parameters": {}
+      }
     },
     "electric_motors": {
       "reference": "solutions/module_2/electric_motors_reference.py",
@@ -188,15 +212,24 @@
     },
     "for_loops": {
       "reference": "solutions/module_2/for_loops_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-11-29",
       "physicalValidation": {
+        "status": "passed",
+        "date": "2026-11-29",
+        "referenceSha256": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008",
+        "validationType": "supervised run; no graded submission",
+        "evidence": "docs/generated/HAMK_SENSOR_REVIEW_20261129.json"
+      },
+      "commonMistakes": [
+        "Complete all ten shrinking sides and right turns; a loop running only once is incomplete. Different correct formulas and variable names are accepted. Physical verification also checks camera checkpoints, accumulated right turns and the final stop. Do not change the required distances or turn commands to compensate for lab calibration errors."
+      ],
+      "parameters": {},
+      "priorPhysicalValidation": {
         "status": "passed",
         "date": "2026-10-08",
         "submissionId": 22001,
         "referenceSha256": "9a30a0899e3045b18df16dc8518706bd26cbd96e7c6f316106930c48c212a008"
-      },
-      "commonMistakes": [],
-      "parameters": {}
+      }
     },
     "encoder_theory": {
       "reference": "solutions/module_2/encoder_theory_reference.py",

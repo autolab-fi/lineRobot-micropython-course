@@ -171,7 +171,7 @@
                 "sn": 16,
                 "name": "Processing Sensor Data",
                 "description": "Write a parameterized scanning function that advances in short steps and checks two central sensors for a line. Combine function parameters, a for loop and threshold comparisons to turn repeated measurements into useful reports.",
-                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\n# Initialize Hardware\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(240)\n\nrobot = Robot()\n\n# Define global variables \nthreshold = \ndist = \n\n# Define the detect_line function with parameters\ndef detect_line(distance, threshold):\n    found_minerals = False\n    \n    # Create a for loop (15 iterations)\n    \n        # Move robot forward by 'distance'\n    \n          print(\"Sensor 3 :\", sensor_3, \"Found geological layers!\")\n        \n       # Add a small delay (0.1s)\n        \n\n# Call the function here and pass your variables\n"
+                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(243)\nrobot = Robot()\n\ndistance = 1\nthreshold = 900\n\ndef detect_line(distance, threshold):\n    # TODO: Repeat 15 times: move, read sensors 3 and 4,\n    # print an alert for each reading above threshold, then sleep(0.1).\n    pass\n\n# TODO: Call detect_line with distance and threshold.\n"
             },
             {
                 "str_id": "arrays_and_elif",

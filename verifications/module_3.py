@@ -58,10 +58,36 @@ def delta_points(point_0, point_1):
 
 ##NEW
 
+def _prints_sensor_reading(tree, channel):
+    """Follow simple assignments to distinguish measurements from constants.
+
+    This is source evidence, not independent hardware telemetry. Sensor output
+    on the physical robot is still received through the student program.
+    """
+    names = set()
+    def contains_read(node):
+        return any((isinstance(n, ast.Name) and n.id in names) or
+                   (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                    and n.func.attr == 'analog_read' and n.args
+                    and isinstance(n.args[0], ast.Constant) and n.args[0].value == channel)
+                   for n in ast.walk(node))
+    # Traverse statements in source order, including simple function bodies.
+    for node in sorted(ast.walk(tree), key=lambda n: (getattr(n, 'lineno', 0), getattr(n, 'col_offset', 0))):
+        if isinstance(node, ast.Assign):
+            measured = contains_read(node.value)
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    if measured: names.add(target.id)
+                    else: names.discard(target.id)
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 'print':
+            if any(contains_read(arg) for arg in node.args): return True
+    return False
+
+
 def intro_to_octoliner(robot, image, td, user_code=None):
     """
     Verification for lesson: Introduction to Octoliner
-    Students must read sensor 3 or 4 using analog_read() and print the value.
+    Students must read sensor 3 using analog_read() and print the value.
     """
 
     # ===== CONFIGURATION =====
@@ -92,7 +118,7 @@ def intro_to_octoliner(robot, image, td, user_code=None):
             })
         except SyntaxError:
             channels = []
-        code_valid = bool(channels)
+        code_valid = 3 in channels and _prints_sensor_reading(tree, 3)
 
         td = {
             "start_time": time.time(),
@@ -106,7 +132,7 @@ def intro_to_octoliner(robot, image, td, user_code=None):
         }
 
     if not td["data"]["code_valid"]:
-        text = "Code missing: analog_read(3) or analog_read(4)"
+        text = "Code missing: analog_read(3) and print its value"
 
     # draw sensor values on overlay
     if td["data"]["sensor_3"] is not None:
@@ -124,7 +150,7 @@ def intro_to_octoliner(robot, image, td, user_code=None):
         # A bare integer is supported for print(analog_read(3)) when the
         # source reads one central channel. Do not guess between two channels.
         for line in str(msg).splitlines():
-            match = re.fullmatch(r"(?:Sensor\s*|S)([34])\s*[:=]\s*([0-9]+)",
+            match = re.fullmatch(r"(?:Sensor\s*|S)([34])(?:\s+value)?\s*[:=]\s*([0-9]+)",
                                  line.strip(), re.IGNORECASE)
             if match:
                 channel, value = map(int, match.groups())
@@ -138,15 +164,14 @@ def intro_to_octoliner(robot, image, td, user_code=None):
             if 0 <= value <= 1023:
                 td["data"][f"sensor_{channel}"] = value
 
-    got_sensor_data = (td["data"]["sensor_3"] is not None or
-                       td["data"]["sensor_4"] is not None)
+    got_sensor_data = td["data"]["sensor_3"] is not None
 
     # timeout / final verdict
     if td["end_time"] - time.time() < 1:
         if not td["data"]["code_valid"]:
             result["success"] = False
             result["score"] = 0
-            result["description"] = "Code missing: analog_read(3) or analog_read(4) | Score: 0"
+            result["description"] = "Code missing: analog_read(3) and print its value | Score: 0"
             text = "Code validation failed."
         elif not got_sensor_data:
             result["success"] = False
@@ -302,6 +327,41 @@ def conditional_logic(robot, image, td, user_code=None):
     return image, td, text, result
 
 
+def _scan_program_matches(code):
+    """Check the taught bounded scan without executing student code."""
+    if __package__:
+        from .module_11 import _student_route_matches
+    else:
+        from module_11 import _student_route_matches
+    try:
+        tree = ast.parse(code or '')
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'detect_line')
+        if len(fn.args.args) != 2: return False
+        loops = [n for n in ast.walk(fn) if isinstance(n, ast.For)]
+        if not any(all(_prints_sensor_reading(ast.Module(body=n.body, type_ignores=[]), c) for c in (3, 4))
+                   and any(isinstance(x, ast.If) for x in ast.walk(n)) for n in loops): return False
+        # Strip sensor setup/reporting, retaining the bounded numeric movement program.
+        forbidden = {'run_motors_speed', 'run_motor_left', 'run_motor_right', 'move_backward_distance',
+                     'move_forward_seconds', 'turn_left', 'turn_right', 'turn_left_angle', 'turn_right_angle'}
+        if any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in forbidden for n in ast.walk(tree)): return False
+        class Movement(ast.NodeTransformer):
+            def visit_Assign(self, node):
+                return None if any(isinstance(n, ast.Call) for n in ast.walk(node.value)) else node
+            def visit_Expr(self, node):
+                c = node.value
+                if isinstance(c, ast.Call) and ((isinstance(c.func, ast.Name) and c.func.id == 'detect_line') or
+                        (isinstance(c.func, ast.Attribute) and c.func.attr == 'move_forward_distance')): return node
+                return None
+            def visit_If(self, node):
+                if any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'move_forward_distance' for n in ast.walk(node)):
+                    raise ValueError('Conditional movement')
+                return None
+        movement = ast.fix_missing_locations(Movement().visit(tree))
+        return _student_route_matches(ast.unparse(movement), [('move', 1)] * 15)
+    except (SyntaxError, StopIteration, ValueError, TypeError):
+        return False
+
+
 def processing_sensor_data(robot, image, td, user_code=None):
     """
     Verification for lesson: Processing Sensor Data / Geological Layers
@@ -312,7 +372,7 @@ def processing_sensor_data(robot, image, td, user_code=None):
 
     # ===== CONFIGURATION =====
     TASK_DURATION        = 20           # seconds before timeout
-    SENSOR_THRESHOLD     = 800          # minimum sensor value for a valid detection
+    SENSOR_THRESHOLD     = 900          # minimum sensor value for a valid detection
     MIN_DETECTIONS       = 2            # valid above-threshold detections needed to pass
     MINERAL_POS          = (860, 500)   # (x, y) pixel position of mineral icon on screen
     POSITION_TOLERANCE   = 70           # detection radius in pixels
@@ -334,6 +394,9 @@ def processing_sensor_data(robot, image, td, user_code=None):
             "start_time": time.time(),
             "end_time": time.time() + 20,
             "data": {
+                "code_valid": _scan_program_matches(user_code),
+                "start_position": robot.get_info().get("position"),
+                "max_displacement": 0.0,
                 "total_readings": 0,
                 "detections_above_threshold": 0,
                 "valid_position_detections": 0,
@@ -374,10 +437,17 @@ def processing_sensor_data(robot, image, td, user_code=None):
             td["data"]["mineral"] = placeholder
             td["data"]["mineral_mask"] = np.ones((64, 64), dtype=np.uint8) * 255
 
-    # parse MQTT messages
+    position = robot.get_info().get('position')
+    initial = td['data']['start_position']
+    if initial is None and position is not None:
+        td['data']['start_position'] = tuple(position)
+    elif initial is not None and position is not None:
+        td['data']['max_displacement'] = max(td['data']['max_displacement'], math.dist(initial, position))
+
+    # Only labeled readings are measurements; channel numbers are not values.
     msg = robot.get_msg()
     if msg and "Found geological layers" in msg:
-        for num_str in re.findall(r"\d+", msg):
+        for channel, num_str in re.findall(r"Sensor\s*([34])\s*:\s*([0-9]+)\s+Found geological layers!", str(msg)):
             try:
                 value = int(num_str)
             except ValueError:
@@ -406,10 +476,7 @@ def processing_sensor_data(robot, image, td, user_code=None):
                     else:
                         text = f"Sensor triggered, not at mineral ({distance:.0f}px away)"
                 else:
-                    # position unavailable — count it and flash icon
-                    td["data"]["valid_position_detections"] += 1
-                    td["data"]["mineral_display_until"] = time.time() + MINERAL_FLASH_SECS
-                    text = "MINERAL DETECTED! (position not verified)"
+                    text = "Sensor triggered; camera position unavailable."
 
     # draw mineral icon when recently triggered
     if time.time() < td["data"]["mineral_display_until"]:
@@ -427,7 +494,7 @@ def processing_sensor_data(robot, image, td, user_code=None):
         valid = td["data"]["valid_position_detections"]
         total = td["data"]["detections_above_threshold"]
 
-        if valid >= MIN_DETECTIONS:
+        if valid >= MIN_DETECTIONS and td["data"]["code_valid"] and td["data"]["max_displacement"] >= 3:
             result["success"] = True
             result["score"] = 100
             result["description"] = (
@@ -443,6 +510,10 @@ def processing_sensor_data(robot, image, td, user_code=None):
                 f"(need {MIN_DETECTIONS}). Total triggers: {total} | Score: 0"
             )
             text = "Verification complete!"
+            if not td['data']['code_valid']:
+                result['description'] = 'Define and call detect_line(distance, threshold): 15 forward steps of 1 cm, read and report both sensors using conditions. | Score: 0'
+            elif td['data']['max_displacement'] < 3:
+                result['description'] = 'Scanning movement not confirmed by the camera. | Score: 0'
 
     return image, td, text, result
 

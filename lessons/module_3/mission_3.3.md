@@ -62,12 +62,15 @@ Your rover must perform an active scan of the lunar surface. Write a program tha
 
 **Requirements:**
 1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`. 
+2. **Starting settings:** Use `distance = 1` cm, `threshold = 900`, and Octoliner sensitivity `243`. The scan covers 15 cm in 15 steps. Print alerts only for measured values greater than 900. At least two readings above the threshold must be reported while crossing the marked layer.
 3. **The Scanning Loop:** Inside the function, create a `for` loop that repeats 15 times. In each iteration:
     * Move the robot forward by the `distance` parameter.
     * Read the values of **Sensor 3** and **Sensor 4**.
     * Use an `if` statement to check if Sensor 3 is greater than the `threshold`. If true, print: `"Sensor 3 : [value] Found geological layers!"`.
     * Do the same `if` check for Sensor 4.
-    * Add a small delay at the end of the loop iteration.
+    * Add a delay of `0.1` seconds at the end of the loop iteration.
+
+For diagnosis, you may print both measured values on every step. Reading timing and the starting pose can affect physical results; an extra delay before reading is not required.
 4. **Execution:** At the bottom of your script, call your `detect_line()` function, passing in your `distance` and `threshold` variables.
 
 ## Conclusion

@@ -11,7 +11,7 @@ function = next(n for n in ast.parse(source.read_text()).body
 clock = SimpleNamespace(now=0.0)
 namespace = {'ast': ast, 're': re, 'time': SimpleNamespace(time=lambda: clock.now),
              'cv2': SimpleNamespace(putText=lambda *a: None, FONT_HERSHEY_SIMPLEX=0)}
-exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), 'exec'), namespace)
+exec(compile(ast.Module(body=[next(n for n in ast.parse(source.read_text()).body if isinstance(n, ast.FunctionDef) and n.name == '_prints_sensor_reading'), function], type_ignores=[]), str(source), 'exec'), namespace)
 verify = namespace['intro_to_octoliner']
 
 class SensorVerdictTests(unittest.TestCase):
@@ -37,7 +37,7 @@ class SensorVerdictTests(unittest.TestCase):
         self.assertEqual((data['sensor_3'], data['sensor_4']), (0, 701))
 
     def test_bare_value_for_single_channel(self):
-        for channel in (3, 4):
+        for channel in (3,):
             data, result = self.replay(['1023'], f'print(sensor.analog_read( {channel} ))')
             self.assertTrue(result['success'])
             self.assertEqual(data[f'sensor_{channel}'], 1023)
@@ -68,3 +68,10 @@ class SensorVerdictTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_wrong_channel_and_constant_spoof_rejected(self):
+        for code in ['print(sensor.analog_read(4))', 'x = sensor.analog_read(4)\nprint("Sensor 3: 0")\nprint("Sensor 4:", x)', 'x= sensor.analog_read(3)\nprint("Sensor 3: 50")']:
+            self.assertFalse(self.replay(['Sensor 3: 50', 'Sensor 4: 50'], code)[1]['success'])
+
+    def test_friendly_label_and_zero_measurement(self):
+        self.assertTrue(self.replay(['Sensor 3 value: 0'], 'value = sensor.analog_read(3)\nprint("Sensor 3 value:", value)')[1]['success'])

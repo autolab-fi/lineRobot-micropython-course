@@ -275,7 +275,7 @@ def telemetry(robot, image, td, user_code=None):
     TASK_DURATION  = 20
     START_POS_CM   = (75, 30)
     MIN_MOVE_CM    = 35.0
-    REQUIRED_KEYS  = {"name", "dist", "time", "speed", "ready"}
+    REQUIRED_KEYS  = ["name", "dist", "time", "speed", "ready"]
 
     result = {
         "success": True,
@@ -287,105 +287,87 @@ def telemetry(robot, image, td, user_code=None):
     image = robot.draw_info(image)
 
     if td is None:
-        lines        = user_code.split('\n') if user_code else []
-        active_lines = [line.split('#')[0] for line in lines]
-        active_code  = '\n'.join(active_lines)
+        try:
+            nodes = list(ast.walk(ast.parse(user_code or "")))
+        except SyntaxError:
+            nodes = []
+        calls = [node for node in nodes if isinstance(node, ast.Call)]
+        methods = [call.func.attr for call in calls if isinstance(call.func, ast.Attribute)]
+        assigned = {node.id for node in nodes if isinstance(node, ast.Name)
+                    and isinstance(node.ctx, ast.Store)}
+        missing = [name for name in ("robot_name", "is_ready", "duration", "speed_cm_s")
+                   if name not in assigned]
+        if "move_forward_distance" not in methods:
+            missing.append("move_forward_distance(")
+        if methods.count("time") < 2:
+            missing.append("time.time() used twice (start + end)")
+        if not any(isinstance(node, ast.Div) for node in nodes):
+            missing.append("division for speed")
+        if not any(isinstance(node, ast.JoinedStr) for node in nodes) or not any(
+                isinstance(call.func, ast.Name) and call.func.id == "print" for call in calls):
+            missing.append("f-string and print()")
+        code_valid = not missing
 
-        has_move_forward  = "move_forward_distance(" in active_code
-        has_time_time     = active_code.count("time.time()") >= 2
-        has_robot_name    = "robot_name" in active_code
-        has_is_ready      = "is_ready" in active_code
-        has_fstring_print = "print(f" in active_code
-        code_valid = (
-            has_move_forward and has_time_time and has_robot_name
-            and has_is_ready and has_fstring_print
-        )
-
-        missing = []
-        if not has_move_forward:  missing.append("move_forward_distance(")
-        if not has_time_time:     missing.append("time.time() used twice (start + end)")
-        if not has_robot_name:    missing.append("robot_name variable")
-        if not has_is_ready:      missing.append("is_ready variable")
-        if not has_fstring_print: missing.append("f-string inside print()")
-
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + 20,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":        code_valid,
                 "missing":           missing,
                 "completed_verdict": False,
-                "phase":             1,
                 "moved":             False,
                 "max_dist":          0.0,
                 "msg_valid":         False,
-                "msg_keys_found":    [],
                 "msg_raw":           None,
             }
         }
 
-    if not td["data"]["code_valid"]:
-        text = f"Code missing: {', '.join(td['data']['missing'])}"
+    data = td["data"]
+    expired = time.time() >= td["deadline"]
+    if not expired and robot.position is not None:
+        distance = math.dist(robot.position, START_POS_CM)
+        data["max_dist"] = max(data["max_dist"], distance)
+        data["moved"] = data["max_dist"] >= MIN_MOVE_CM
 
-    if not td["data"]["msg_valid"]:
-        msg = robot.get_msg()
-        if msg is not None and msg.startswith("STATUS:"):
-            td["data"]["msg_raw"] = msg
-            body         = msg[len("STATUS:"):]
-            pairs        = dict(re.findall(r'(\w+)=([^;]+)', body))
-            keys_found   = set(pairs.keys())
-            missing_keys = REQUIRED_KEYS - keys_found
-            td["data"]["msg_keys_found"] = list(keys_found)
-            if not missing_keys:
-                td["data"]["msg_valid"] = True
-                text = "Telemetry validated!"
-            else:
-                text = f"STATUS message missing keys: {', '.join(missing_keys)}"
-        elif msg is not None:
-            text = f"Message received but wrong format: {msg[:40]}"
-
-    if td["data"]["phase"] == 1:
-        pos = robot.position
-        if pos is not None:
-            dist = math.sqrt((pos[0] - START_POS_CM[0])**2 + (pos[1] - START_POS_CM[1])**2)
-            if not td["data"]["msg_valid"]:
-                text = f"Waiting for movement... {dist:.1f}/{MIN_MOVE_CM}cm"
-            if dist > td["data"]["max_dist"]:
-                td["data"]["max_dist"] = dist
-            if dist >= MIN_MOVE_CM:
-                td["data"]["moved"] = True
-                td["data"]["phase"] = 2
-        else:
-            if not td["data"]["msg_valid"]:
-                text = "Waiting for robot marker..."
-
-    if td["data"]["phase"] == 2 and not td["data"]["msg_valid"]:
-        text = "Movement confirmed! Waiting for telemetry..."
-
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
-        td["data"]["completed_verdict"] = True
-        if not td["data"]["moved"] and not td["data"]["msg_valid"]:
-            result["success"]     = False
-            result["score"]       = 0
-            result["description"] = (
-                f"Robot moved only {td['data']['max_dist']:.1f}cm, "
-                f"required ≥{MIN_MOVE_CM}cm | Score: 0"
+    msg = None if expired else robot.get_msg()
+    if msg and msg.startswith("STATUS:"):
+        fields = msg.strip()[len("STATUS:"):].split(";")
+        try:
+            values = dict(field.split("=", 1) for field in fields)
+            duration = float(values["time"])
+            speed = float(values["speed"])
+            data["msg_valid"] = (
+                len(fields) == len(REQUIRED_KEYS) and list(values) == REQUIRED_KEYS
+                and bool(values["name"].strip()) and values["ready"] == "True"
+                and float(values["dist"]) == 40
+                and math.isfinite(duration) and duration > 0
+                and math.isfinite(speed) and speed > 0
+                and math.isclose(duration * speed, 40, rel_tol=0.025)
             )
-            text = f"Robot moved only {td['data']['max_dist']:.1f}cm."
-        elif not td["data"]["msg_valid"]:
-            result["success"]     = False
-            result["score"]       = 50
-            result["description"] = "Robot moved but no valid STATUS message received | Score: 50"
-            text = "No valid telemetry message received."
-        else:
-            result["success"]     = True
-            result["score"]       = 100
-            result["description"] = "Telemetry report received with all required fields | Score: 100"
-            text = "Telemetry complete!"
+        except (KeyError, ValueError):
+            data["msg_valid"] = False
+        data["msg_raw"] = msg
 
-    if td["data"].get("completed_verdict"):
-        td["data"]["final_result"] = result.copy()
-        td["data"]["final_text"] = text
+    if not data["code_valid"]:
+        text = f"Code missing: {', '.join(data['missing'])}"
+    elif not data["moved"]:
+        text = f"Waiting for movement... {data['max_dist']:.1f}/{MIN_MOVE_CM}cm"
+    elif not data["msg_valid"]:
+        text = ("Check STATUS fields, time and speed." if data["msg_raw"]
+                else "Movement confirmed! Waiting for telemetry...")
+    else:
+        text = "Telemetry complete!"
+
+    if expired or (data["code_valid"] and data["moved"] and data["msg_valid"]):
+        td["end_time"] = time.time()
+        passed = data["code_valid"] and data["moved"] and data["msg_valid"]
+        score = 100 if passed else 50 if data["moved"] and data["code_valid"] else 0
+        result = dict(success=passed, score=score, description=f"{text} | Score: {score}")
+        data.update(completed_verdict=True, final_result=result.copy(), final_text=text)
 
     return image, td, text, result
 
@@ -459,7 +441,7 @@ def color_sensor_basics(robot, image, td, user_code=None):
         return image, td, td["data"]["final_text"], td["data"]["final_result"].copy()
 
     TASK_DURATION   = 20
-    MIN_VALID_SCANS = 5
+    MIN_VALID_SCANS = 6
 
     result = {
         "success": True,
@@ -494,9 +476,13 @@ def color_sensor_basics(robot, image, td, user_code=None):
         if not has_move:       missing.append("13 cm scanning step")
         if not has_scan_print: missing.append('print format "Scan - R:..."')
 
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + 20,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":        code_valid,
                 "missing":           missing,
@@ -509,7 +495,8 @@ def color_sensor_basics(robot, image, td, user_code=None):
     if not td["data"]["code_valid"]:
         text = f"Code missing: {', '.join(td['data']['missing'])}"
 
-    msg = robot.get_msg()
+    expired = time.time() >= td["deadline"]
+    msg = None if expired else robot.get_msg()
     if msg is not None:
         match = re.search(r'Scan - R:(\d+) G:(\d+) B:(\d+)', msg)
         if match:
@@ -525,9 +512,9 @@ def color_sensor_basics(robot, image, td, user_code=None):
     else:
         text = f"Valid scans received: {valid}/{MIN_VALID_SCANS}"
 
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
+    if expired or valid >= MIN_VALID_SCANS:
+        td["end_time"] = time.time()
         td["data"]["completed_verdict"] = True
-        valid = len(td["data"]["valid_scans"])
         if not td["data"]["code_valid"]:
             result["success"]     = False
             result["score"]       = 0
@@ -546,7 +533,7 @@ def color_sensor_basics(robot, image, td, user_code=None):
         else:
             result["success"]     = True
             result["score"]       = 100
-            result["description"] = f"Color scan complete! {valid} valid zones reported | Score: 100"
+            result["description"] = f"Color scan complete! {valid} valid readings reported | Score: 100"
             text = "Scan complete!"
 
     if td["data"].get("completed_verdict"):
@@ -570,12 +557,12 @@ def color_classification(robot, image, td, user_code=None):
         return image, td, td["data"]["final_text"], td["data"]["final_result"].copy()
 
     TASK_DURATION   = 20
-    MIN_VALID_SCANS = 5
+    MIN_VALID_SCANS = 6
     VALID_COLORS    = {"Red", "Green", "Blue", "Floor", "Unknown"}
 
     result = {
         "success": True,
-        "description": "Smart scan complete! All zones classified.",
+        "description": "Smart scan complete! All readings classified.",
         "score": 100
     }
     text = "Waiting for scan data..."
@@ -615,9 +602,13 @@ def color_classification(robot, image, td, user_code=None):
         if not has_detect_call:   missing.append("detect_color_name(r, g, b) call in loop")
         if not has_scan_print:    missing.append('print format "Scan Scan -..."')
 
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + 20,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":        code_valid,
                 "missing":           missing,
@@ -630,7 +621,8 @@ def color_classification(robot, image, td, user_code=None):
     if not td["data"]["code_valid"]:
         text = f"Code missing: {', '.join(td['data']['missing'])}"
 
-    msg = robot.get_msg()
+    expired = time.time() >= td["deadline"]
+    msg = None if expired else robot.get_msg()
     if msg is not None:
         match = re.search(r'Scan - (\w+) \(Raw: R:(\d+) G:(\d+) B:(\d+)\)', msg)
         if match:
@@ -648,9 +640,9 @@ def color_classification(robot, image, td, user_code=None):
     else:
         text = f"Valid scans received: {valid}/{MIN_VALID_SCANS}"
 
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
+    if expired or valid >= MIN_VALID_SCANS:
+        td["end_time"] = time.time()
         td["data"]["completed_verdict"] = True
-        valid = len(td["data"]["valid_scans"])
         if not td["data"]["code_valid"]:
             result["success"]     = False
             result["score"]       = 0
@@ -674,7 +666,7 @@ def color_classification(robot, image, td, user_code=None):
         else:
             result["success"]     = True
             result["score"]       = 100
-            result["description"] = f"Smart scan complete! {valid} zones classified | Score: 100"
+            result["description"] = f"Smart scan complete! {valid} readings classified | Score: 100"
             text = "Smart scan complete!"
 
     if td["data"].get("completed_verdict"):

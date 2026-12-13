@@ -48,6 +48,9 @@ Next, we apply this steering power to the wheels. To turn smoothly, we *add P* t
 Because the left wheel is now spinning at `40` and the right wheel at `10`, the rover smoothly arcs to the right, perfectly bringing the line back to the center! If the Error was smaller (e.g., `0.1`), the speed difference would be much smaller, resulting in a gentle, almost invisible correction.
 
 ## Assignment
+
+Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames.
+
 Write a Proportional Control loop to navigate the track. You will replace your bulky `if/elif/else` steering blocks with just three elegant lines of mathematical code.
 
 **Requirements:**
@@ -64,7 +67,7 @@ Write a Proportional Control loop to navigate the track. You will replace your b
      * Send the speeds to the motors using `run_motors_speed()`.
    * Keep the `time.sleep(0.01)` delay. Use the same five-reading line-loss filter as in Mission 5.2.
 
-Pass all three marked checkpoints in order before the rover’s automatic safety stop at 70 seconds. Execute the code! Watch closely. The rover should navigate the track much smoother than before, automatically adjusting its turn sharpness.
+Finish before the rover’s automatic safety stop at 70 seconds. Execute the code! Watch closely. The rover should navigate the track much smoother than before, automatically adjusting its turn sharpness.
 
 ## Conclusion
 Brilliant! You have successfully implemented a Proportional Controller. 

@@ -49,6 +49,9 @@ This function returns a single decimal number (`float`) representing the estimat
 This value is our **Error**. In this library it changes in steps, such as `0`, `0.25` and `0.5`, rather than continuously. If a sensor pattern is not recognized, `track_line()` keeps the previous valid value. A repeated value alone does not prove that the line is still visible; the next mission adds a check of the raw sensor readings.
 
 ## Assignment
+
+Use `move_forward_distance(30)`. The camera accepts a displacement of 25–35 cm to allow for physical variation.
+
 Mission Control requires a structural scan of a basaltic fracture (the black line). To prevent the rover from twisting off the track during the scan, the engineering team has provided a skeleton for a `diagnostic_sweep(speed_left, speed_right)` function.
 
 You must complete the core logic of this function and then execute the mission sequence.

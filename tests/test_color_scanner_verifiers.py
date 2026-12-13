@@ -42,6 +42,12 @@ class ColorScannerTests(unittest.TestCase):
  def test_measured_three_zones_pass(self):
   for task in ('color_sensor_basics','color_classification'):
    with self.subTest(task=task):self.assertTrue(self.replay(task)['success'])
+ def test_five_even_with_all_zones_fail(self):
+  for task in ('color_sensor_basics','color_classification'):
+   with self.subTest(task=task):
+    result=self.replay(task,SAMPLES[0:1]+SAMPLES[2:],LABELS[0:1]+LABELS[2:])
+    self.assertFalse(result['success'])
+    self.assertIn('5/6',result['description'])
  def test_all_floor_fails(self):
   for task in ('color_sensor_basics','color_classification'):
    with self.subTest(task=task):self.assertFalse(self.replay(task,[(107,85,60)]*6,['Floor']*6)['success'])

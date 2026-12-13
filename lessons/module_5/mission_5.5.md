@@ -38,6 +38,9 @@ Instead of a fixed `base_speed`, we will calculate a `dynamic_speed` every singl
 * On a sharp turn (e.g., `position = 1.0`), the robot subtracts the full `braking_force` from its speed, safely slowing down to execute the turn!
 
 ## Assignment
+
+Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 60 seconds.
+
 Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
 
 **Requirements:**
@@ -52,13 +55,15 @@ Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
    * Calculate `left_speed` and `right_speed` using your new `dynamic_speed` instead of a fixed base speed. Don't forget to use `int()`!
 5. **Execute:** Send the speeds to the motors. Watch your robot fly down the straights, dynamically brake for the corners, and **complete one full lap!**
 
+If the rover repeatedly loses the line on a bend, try `max_speed = 32` with `kp = 25` and `braking_force = 20`. Keep the five-reading stop enabled.
+
 **The Tuning Challenge (Optional):**
 Once your rover is successfully completing lap, it’s time to push the physics to the limit! Remember that the absolute maximum power the motors can accept is `100`. 
 
 Change one parameter at a time and observe how the rover reacts:
 * **The Steering Test:** Compare small changes to `kp` while keeping the starting maximum speed. Observe how smoothly the rover follows the bends.
 * **The Braking Test:** Change `braking_force` in small steps and compare the speed on straights with the speed through corners.
-* Keep the line-loss stop enabled during every experiment. Finish a stable lap with the supplied settings before changing the speed.
+* Keep the line-loss stop enabled during every experiment. Finish a stable lap before increasing speed.
 
 ## Conclusion
 Your lunar rover now adjusts its speed to the shape of the track. It slows down when the line is far from the centre of the sensor array and speeds up when the line is centred.

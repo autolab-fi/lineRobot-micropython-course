@@ -364,14 +364,16 @@
     },
     "telemetry": {
       "reference": "solutions/module_4/telemetry_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-12-13",
       "physicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22035,
         "referenceSha256": "b5fff2ea6aa731f4956df284912c4390486f3a2d43ce2ef5ca360a4fe74fe8a8"
       },
-      "commonMistakes": [],
+      "commonMistakes": [
+        "Check that duration and speed are positive and their product is within 2.5% of 40 cm."
+      ],
       "parameters": {}
     },
     "color_sensor_basics": {
@@ -438,14 +440,16 @@
     },
     "concept_of_error": {
       "reference": "solutions/module_5/concept_of_error_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-12-13",
       "physicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22059,
         "referenceSha256": "a17f816abf90d69a9b2a233a91e76a582b322d226e7cf7db3454658d753e5583"
       },
-      "commonMistakes": [],
+      "commonMistakes": [
+        "Use move_forward_distance(30). The camera accepts a displacement of 25–35 cm to allow for physical variation."
+      ],
       "parameters": {
         "startXCm": 104,
         "startYCm": 76,
@@ -454,14 +458,16 @@
     },
     "upgraded_relay_controller": {
       "reference": "solutions/module_5/upgraded_relay_controller_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-12-13",
       "physicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22070,
         "referenceSha256": "dbfa8b951da6d789212e49e32495e83709eacb77562130f306fbd84c35dd959c"
       },
-      "commonMistakes": [],
+      "commonMistakes": [
+        "Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames."
+      ],
       "parameters": {
         "sensitivity": 245,
         "lineLossThreshold": 700,
@@ -484,14 +490,16 @@
     },
     "proportional_control": {
       "reference": "solutions/module_5/proportional_control_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-12-13",
       "physicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
         "submissionId": 22067,
         "referenceSha256": "48c2a7adc580e51737e8f20b77ecd6a1f5c47bd9eefaa831e6aa341ef0cc8a6a"
       },
-      "commonMistakes": [],
+      "commonMistakes": [
+        "Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames."
+      ],
       "parameters": {
         "sensitivity": 245,
         "lineLossThreshold": 700,
@@ -504,7 +512,7 @@
     },
     "adaptive_speed": {
       "reference": "solutions/module_5/adaptive_speed_reference.py",
-      "guidanceUpdated": "2026-10-09",
+      "guidanceUpdated": "2026-12-13",
       "physicalValidation": {
         "status": "passed",
         "date": "2026-10-09",
@@ -512,7 +520,8 @@
         "referenceSha256": "c9aec7fb1a46398bfd39feab8cf8a2f04b150df2b980e5f566beca07719da386"
       },
       "commonMistakes": [
-        "Keep the five-reading line-loss filter; one weak sample is not enough to stop.",
+        "Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 60 seconds.",
+        "If the rover repeatedly loses the line on a bend, try max_speed = 32 with kp = 25 and braking_force = 20. Keep the five-reading stop enabled.",
         "Reset lost_readings to zero whenever the line is detected."
       ],
       "parameters": {

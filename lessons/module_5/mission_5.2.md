@@ -56,6 +56,9 @@ We can create "zones" using simple math thresholds:
 * `else`: The line is somewhere near the center (`0.0`). Drive straight!
 
 ## Assignment
+
+Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames.
+
 You will write an upgraded autonomous line-following program. The rover must use raw analog data to catch tracking errors and steer itself using the new Error thresholds.
 
 **Requirements:**
@@ -71,7 +74,7 @@ You will write an upgraded autonomous line-following program. The rover must use
 
 Use five consecutive low readings before declaring the line lost; a single weak reading may occur while crossing the edge of the line. Keep a `lost_readings` counter, reset it to zero on a valid reading, and stop and `break` when it reaches five. The starter code provides this short filter. Stop the inside wheel for a tighter turn; keep the outside wheel at `25`.
 
-Drive through all three marked checkpoints in order before the automatic safety stop at 70 seconds. Moving away from the start alone does not complete the route. Watch how much cleaner your steering logic has become!
+Finish before the automatic safety stop at 70 seconds. Moving away from the start alone does not complete the route. Watch how much cleaner your steering logic has become!
 
 ## Conclusion
 Mission accomplished! You have successfully modernized your autonomous control system.

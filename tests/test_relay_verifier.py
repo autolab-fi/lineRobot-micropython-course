@@ -11,7 +11,7 @@ import unittest
 
 source = Path(__file__).resolve().parents[1] / 'verifications/module_5.py'
 functions = [n for n in ast.parse(source.read_text()).body if isinstance(n, ast.FunctionDef)
-             and n.name in ('has_line_loss_failsafe', 'upgraded_relay_controller')]
+             and n.name in ('_track_route', 'has_line_loss_failsafe', 'upgraded_relay_controller')]
 clock = SimpleNamespace(now=0.0)
 namespace = {'math': math, 'os': os, 're': re, '__file__': str(source),
              'time': SimpleNamespace(time=lambda: clock.now),
@@ -31,7 +31,7 @@ class RelayVerdictTests(unittest.TestCase):
             clock.now = index * 10
             robot.position = position
             _, state, _, _ = verify(robot, None, state, code)
-        clock.now = 89.5
+        clock.now = 90.0
         _, state, text, result = verify(robot, None, state, code)
         clock.now = 90.1
         _, _, later_text, later = verify(robot, None, state, code)

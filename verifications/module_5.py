@@ -238,6 +238,28 @@ def concept_of_error(robot, image, td, user_code=None):
 # ============================================================================
 # Task 5.2: Upgraded Relay Controller
 # ============================================================================
+def _track_route(data, position):
+    """Approximate travel in camera coordinates. Keep radial progress for grading."""
+    if position is None or not all(math.isfinite(v) for v in position):
+        return None
+    now = time.time()
+    anchor = data.get("path_anchor")
+    if anchor is None:
+        data.update(start_position=position, path_anchor=position, path_time=now, path_cm=0.0)
+        return position
+
+    step = math.dist(position, anchor)
+    # Ignore sub-centimetre tag jitter and isolated jumps between adjacent frames.
+    elapsed = max(0, now - data["path_time"])
+    if step > 3 + 65 * elapsed:
+        return None
+    if step >= 0.8:
+        data.update(path_anchor=position, path_time=now, path_cm=data["path_cm"] + step)
+    radius = math.dist(position, data["start_position"])
+    data["max_distance_moved"] = max(data["max_distance_moved"], radius)
+    return position
+
+
 def upgraded_relay_controller(robot, image, td, user_code=None):
     """
     Verification for lesson: Upgraded Relay Controller — 5.2
@@ -250,7 +272,7 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
         return image, td, td["data"]["final_text"], td["data"]["final_result"].copy()
 
     # ===== CONFIGURATION =====
-    #TASK_DURATION = 90 #Just a reference
+    TASK_DURATION = 90
     
     # Movement tracking
     MIN_MOVEMENT_DISTANCE = 30.0  # cm - should move at least this far
@@ -303,9 +325,13 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
         if not has_right_threshold: missing.append('right threshold (> 0.3)')
 
         # ── td state init ─────────────────────────────────────────────────────
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + 90,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":            code_valid,
                 "missing":               missing,
@@ -360,18 +386,10 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
         text = f"Code missing: {', '.join(td['data']['missing'])}"
 
     # ── position tracking ─────────────────────────────────────────────────────
-    pos = robot.position
-    if pos is not None:
-        if td["data"]["start_position"] is None:
-            td["data"]["start_position"] = pos
-        else:
-            dx = pos[0] - td["data"]["start_position"][0]
-            dy = pos[1] - td["data"]["start_position"][1]
-            dist = math.sqrt(dx**2 + dy**2)
-            if dist > td["data"]["max_distance_moved"]:
-                td["data"]["max_distance_moved"] = dist
+    expired = time.time() >= td["deadline"]
+    pos = None if expired else _track_route(td["data"], robot.position)
 
-    # ── checkpoint detection (visual feedback only) ───────────────────────────
+    # ── checkpoint detection (required in order) ───────────────────────────
     if pos is not None and td["data"]["checkpoints_remaining"]:
         next_cp = td["data"]["checkpoints_remaining"][0]
         dist = math.sqrt((pos[0] - next_cp[0])**2 + (pos[1] - next_cp[1])**2)
@@ -393,12 +411,12 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
         if td["data"]["last_message"] is not None:
             text = f"Last message: {td['data']['last_message']}"
         
-        distance = td["data"]["max_distance_moved"]
+        distance = td["data"].get("path_cm", 0.0)
         checkpoints_hit = len(td["data"]["checkpoints_hit"])
         total_checkpoints = len(CHECKPOINTS)
         
         if distance > 0:
-            text = f"Last message: {td['data']['last_message']} | Distance: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+            text = f"Last message: {td['data']['last_message']} | Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
 
     # ── overlay drawing (checkpoints with flags) ──────────────────────────────
     pos_px = robot.position_px
@@ -430,7 +448,8 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
                 cv2.circle(image, cp_px, 5, (0, 200, 0) if hit else (0, 200, 255), -1)
 
     # ── timeout / final verdict (fires exactly once) ──────────────────────────
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
+    if expired or not td["data"]["checkpoints_remaining"]:
+        td["end_time"] = time.time()
         td["data"]["completed_verdict"] = True
         
         if not td["data"]["code_valid"]:
@@ -450,12 +469,12 @@ def upgraded_relay_controller(robot, image, td, user_code=None):
             if robot_moved and checkpoints_hit == total_checkpoints:
                 result["success"]     = True
                 result["score"]       = 100
-                result["description"] = f"Perfect! Relay controller working. Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
-                text = f"Mission complete! Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+                result["description"] = f"Perfect! Relay controller working. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
+                text = f"All checkpoints reached. Stopping automatically. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
             
             elif robot_moved:
                 result.update(success=False, score=int(100 * checkpoints_hit / total_checkpoints),
-                              description=f"Route incomplete: Checkpoints: {checkpoints_hit}/{total_checkpoints}, Distance: {distance_moved:.1f}cm")
+                              description=f"Route incomplete: Checkpoints: {checkpoints_hit}/{total_checkpoints}, Path: {distance:.1f}cm")
                 text = result["description"]
 
             elif distance_moved >= 10.0:
@@ -557,9 +576,13 @@ def proportional_control(robot, image, td, user_code=None):
         if not has_add_subtract:    missing.append('+ and - operations for steering')
 
         # ── td state init ─────────────────────────────────────────────────────
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + TASK_DURATION,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":               code_valid,
                 "missing":                  missing,
@@ -613,16 +636,8 @@ def proportional_control(robot, image, td, user_code=None):
         text = f"Code missing: {', '.join(td['data']['missing'])}"
 
     # ── position tracking ─────────────────────────────────────────────────────
-    pos = robot.position
-    if pos is not None:
-        if td["data"]["start_position"] is None:
-            td["data"]["start_position"] = pos
-        else:
-            dx = pos[0] - td["data"]["start_position"][0]
-            dy = pos[1] - td["data"]["start_position"][1]
-            dist = math.sqrt(dx**2 + dy**2)
-            if dist > td["data"]["max_distance_moved"]:
-                td["data"]["max_distance_moved"] = dist
+    expired = time.time() >= td["deadline"]
+    pos = None if expired else _track_route(td["data"], robot.position)
 
     # ── checkpoint detection (required in order) ───────────────────────────
     if pos is not None and td["data"]["checkpoints_remaining"]:
@@ -642,12 +657,12 @@ def proportional_control(robot, image, td, user_code=None):
         if td["data"]["last_message"] is not None:
             text = f"Last message: {td['data']['last_message']}"
         
-        distance = td["data"]["max_distance_moved"]
+        distance = td["data"].get("path_cm", 0.0)
         checkpoints_hit = len(td["data"]["checkpoints_hit"])
         total_checkpoints = len(CHECKPOINTS)
         
         if distance > 0:
-            text = f"Last message: {td['data']['last_message']} | Distance: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+            text = f"Last message: {td['data']['last_message']} | Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
 
     # ── overlay drawing (checkpoints with flags) ──────────────────────────────
     pos_px = robot.position_px
@@ -679,7 +694,8 @@ def proportional_control(robot, image, td, user_code=None):
                 cv2.circle(image, cp_px, 5, (0, 200, 0) if hit else (0, 200, 255), -1)
 
     # ── timeout / final verdict (fires exactly once) ──────────────────────────
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
+    if expired or not td["data"]["checkpoints_remaining"]:
+        td["end_time"] = time.time()
         td["data"]["completed_verdict"] = True
         
         if not td["data"]["code_valid"]:
@@ -699,15 +715,15 @@ def proportional_control(robot, image, td, user_code=None):
             if robot_moved and checkpoints_hit == total_checkpoints:
                 result["success"]     = True
                 result["score"]       = 100
-                result["description"] = f"Perfect! P-controller working. Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
-                text = f"Mission complete! Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+                result["description"] = f"Perfect! P-controller working. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
+                text = f"All checkpoints reached. Stopping automatically. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
             
             elif robot_moved:
                 result["success"] = False
                 result["score"] = int(100 * checkpoints_hit / total_checkpoints)
                 result["description"] = (
                     f"Route incomplete: Checkpoints: {checkpoints_hit}/{total_checkpoints}, "
-                    f"Distance: {distance_moved:.1f}cm. Follow the line through all checkpoints in order."
+                    f"Path: {distance:.1f}cm. Follow the line through all checkpoints in order."
                 )
                 text = result["description"]
 
@@ -823,9 +839,13 @@ def adaptive_speed(robot, image, td, user_code=None):
         if has_base_speed:          missing.append('remove base_speed (use dynamic_speed)')
 
         # ── td state init ─────────────────────────────────────────────────────
+        # The worker compares end_time after frame transport. Leave time to
+        # return the actual verdict before it can accept a pending frame.
+        start = time.time()
         td = {
-            "start_time": time.time(),
-            "end_time":   time.time() + 60,
+            "start_time": start,
+            "deadline": start + TASK_DURATION,
+            "end_time": start + TASK_DURATION + 2,
             "data": {
                 "code_valid":               code_valid,
                 "missing":                  missing,
@@ -879,16 +899,8 @@ def adaptive_speed(robot, image, td, user_code=None):
         text = f"Code missing: {', '.join(td['data']['missing'])}"
 
     # ── position tracking ─────────────────────────────────────────────────────
-    pos = robot.position
-    if pos is not None:
-        if td["data"]["start_position"] is None:
-            td["data"]["start_position"] = pos
-        else:
-            dx = pos[0] - td["data"]["start_position"][0]
-            dy = pos[1] - td["data"]["start_position"][1]
-            dist = math.sqrt(dx**2 + dy**2)
-            if dist > td["data"]["max_distance_moved"]:
-                td["data"]["max_distance_moved"] = dist
+    expired = time.time() >= td["deadline"]
+    pos = None if expired else _track_route(td["data"], robot.position)
 
     # ── checkpoint detection ───────────────────────────
     if pos is not None and td["data"]["checkpoints_remaining"]:
@@ -908,12 +920,12 @@ def adaptive_speed(robot, image, td, user_code=None):
         if td["data"]["last_message"] is not None:
             text = f"Last message: {td['data']['last_message']}"
         
-        distance = td["data"]["max_distance_moved"]
+        distance = td["data"].get("path_cm", 0.0)
         checkpoints_hit = len(td["data"]["checkpoints_hit"])
         total_checkpoints = len(CHECKPOINTS)
         
         if distance > 0:
-            text = f"Last message: {td['data']['last_message']} | Distance: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+            text = f"Last message: {td['data']['last_message']} | Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
 
     # ── overlay drawing (checkpoints with flags) ──────────────────────────────
     pos_px = robot.position_px
@@ -945,7 +957,8 @@ def adaptive_speed(robot, image, td, user_code=None):
                 cv2.circle(image, cp_px, 5, (0, 200, 0) if hit else (0, 200, 255), -1)
 
     # ── timeout / final verdict (fires exactly once) ──────────────────────────
-    if td["end_time"] - time.time() < 1 and not td["data"].get("completed_verdict"):
+    if expired or not td["data"]["checkpoints_remaining"]:
+        td["end_time"] = time.time()
         td["data"]["completed_verdict"] = True
         
         if not td["data"]["code_valid"]:
@@ -965,12 +978,12 @@ def adaptive_speed(robot, image, td, user_code=None):
             if robot_moved and not td["data"]["checkpoints_remaining"]:
                 result["success"]     = True
                 result["score"]       = 100
-                result["description"] = f"Perfect! Adaptive speed controller working. Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
-                text = f"Mission complete! Distance: {distance_moved:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
+                result["description"] = f"Perfect! Adaptive speed controller working. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints} | Score: 100"
+                text = f"All checkpoints reached. Stopping automatically. Path: {distance:.1f}cm, Checkpoints: {checkpoints_hit}/{total_checkpoints}"
             
             elif robot_moved:
                 result.update(success=False, score=int(100 * checkpoints_hit / total_checkpoints),
-                              description=f"Route incomplete: Checkpoints: {checkpoints_hit}/{total_checkpoints}, Distance: {distance_moved:.1f}cm")
+                              description=f"Route incomplete: Checkpoints: {checkpoints_hit}/{total_checkpoints}, Path: {distance:.1f}cm")
                 text = result["description"]
 
             else:

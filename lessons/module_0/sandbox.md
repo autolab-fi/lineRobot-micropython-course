@@ -1,6 +1,6 @@
 # Sandbox
 
-**Completion:** Optional practice; Sandbox does not contribute to the Moodle course grade.
+**Completion:** Sandbox is optional practice.
 
 ## Objective
 

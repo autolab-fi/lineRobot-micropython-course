@@ -12,7 +12,7 @@ next: test_drive
 
 ## Objective
 
-Join the Artemis Support Program, familiarize yourself with the Mission Control Interface, and establish a connection with the Lunar Terrain Vehicle (LTV).
+Run the supplied diagnostic on the Artemis lunar rover and compare the motion with the commands in the Editor.
 
 ![Beginner](https://img.shields.io/badge/Difficulty-Beginner-green)
 
@@ -31,29 +31,32 @@ Your code controls a real rover in HAMK’s robotics laboratory at **Riihimäki 
 
 ![The HAMK lunar rover and its physical track](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/course-info/hamk-image.jpg)
 
-## Open activities through Moodle
+## Open the activity from Moodle
 
-Open each activity from your HAMK Moodle course. Remote Lab opens in a new window or tab and signs you in automatically through LTI. You do not need a separate registration, group membership or group key. Allow pop-ups for Moodle if your browser blocks the launch. If your session expires, return to Moodle and open the activity again.
+Launch each assignment from its own Moodle activity. Ondroid signs you in through LTI. You do not need a separate registration or group key. Allow pop-ups for Moodle if your browser blocks the new tab. If your session expires, open the activity again from Moodle.
 
-## Mission Control Interface
+## Your workspace
 
-![Current Remote Lab workspace opened from the HAMK Moodle course](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/module-1/hamk-workspace-20261009.png)
+![Example workspace with the lesson, code editor, output and simulator](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/module-1/hamk-workspace-20261009.png)
 
-* **Lesson:** your task objective and instructions.
-* **Editor:** your Python program and activity files.
-* **Output:** printed values, errors and verification feedback.
-* **Run:** the browser simulator or physical-lab view.
+* **Lesson** shows the instructions and completion requirements.
+* **Editor** holds your Python program in `main.py`.
+* **Output** shows printed messages, errors and verification feedback.
+* **Run** shows the simulator or the **Physical lab** view.
 
-The header **Reset** restores the workspace layout. The separate Editor reset restores starter code.
+Drag the dividers to resize panels. **Reset** in the header restores the layout. Reset in the Editor restores the starter code.
 
 ## Assignment
 
-Run the supplied system diagnostic to check your connection to the rover. Read the code first: it initializes the robot, moves forward and backward, then checks steering.
+The Editor already contains a diagnostic program. Read the four commands that start with `rover.` before you run it. Where do you expect the rover to finish, and which way will it face?
 
-1. Use **Test in simulator** to practise, then **Check in simulator** to submit a graded simulator check.
-2. Alternatively, use **Verify on robot** to submit this diagnostic to the physical HAMK rover. Wait if your submission is queued.
-3. Review the recorded camera feedback, Output and verification result.
-4. A successful **Check in simulator** or **Verify on robot** completes this activity and returns **100/100** to Moodle. Running code with **Test in simulator** alone is practice. Across the course, 20 core activities accept either target; nine hardware-focused activities require physical verification. Read the **Completion** line in each lesson.
+1. Select **Test in simulator** to practise. Watch the rover travel 15 cm forward and 15 cm backward, then turn 90° left and 90° right.
+2. Compare the final position and heading with the start. The rover should return close to its starting pose. Check **Output** for the two test messages and `DIAGNOSTIC COMPLETE. SYSTEMS NOMINAL.`
+3. Submit the supplied program with **Check in simulator** or **Verify on robot**. For a physical run, wait for the queue and compare the recording with your prediction. Check the verification result for your grade.
+
+If the diagnostic is missing, save a copy of any edits you want to keep before restoring the starter code with **Reset** in the Editor.
+
+The simulator checks the diagnostic sequence and its final message. The physical check confirms the connection. Across the course, 20 core activities accept either target and nine require physical verification. Read the **Completion** line in each lesson.
 
 ![HAMK simulator view for practising robot movement](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/module-1/hamk-simulator-20261009.png)
 
@@ -65,18 +68,10 @@ This frame comes from a successful physical **Simple Line Follower** verificatio
 
 After your own submission, use the **Physical lab** view in **Run** to review the recording. Read **Output** for printed values, errors and verification feedback. A program can finish without passing every task requirement: check the verification result as well as the video. Return to Moodle and refresh the activity to see the returned grade and completion state. If a result appears delayed, check the submission status before submitting again.
 
-## Proceed to the next mission
+## Continue through the course
 
 Return to Moodle and open **Test drive**. Always launch the next activity from Moodle so its grade is returned to the correct activity.
 
 The course is continuously available and self-paced. Work through the six modules in order; the Sandbox is optional. The Remote Lab uses a **70% participation-certificate threshold**; check your progress and certificate status there.
 
 Use the Moodle questions forum for course questions and Remote Lab **Helpdesk** for technical issues.
-
-## Conclusion
-
-System check complete!
-
-You have successfully connected to the platform and verified the communication link. In the next mission, we will introduce you to the rover hardware and analyze how this code actually works.
-
-Now proceed to next Mission!

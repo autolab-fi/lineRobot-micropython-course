@@ -46,25 +46,27 @@ robot.move_forward_distance(20) # You can also write comments here
 
 ## Assignment
 
-You need to navigate the robot through a specific route to collect geological samples (minerals) at **4 waypoints**. You must use **comments** to label each section of the journey.
-    * Example: `# Moving to Point 1`, `# Collecting Sample 2`, `# Returning to base`.
+Collect geological samples at four mineral markers on the lunar track.
 
-Mission Control provides this compact sampling route. Start facing right, travel **20 cm**, turn left **90°**, travel **15 cm**, turn right **90°**, travel **20 cm**, turn right **90°**, then travel **15 cm** to the fourth mineral.
+Start facing right. Visit all four checkpoints in order. Write **at least three Python comments** to explain the stages of your route, for example `# Turn towards checkpoint 2`.
+
+| Segment | Move forward | Then turn |
+|---|---:|---|
+| Start → 1 | 20 cm | Left 90° |
+| 1 → 2 | 15 cm | Right 90° |
+| 2 → 3 | 20 cm | Right 90° |
+| 3 → 4 | 15 cm | Finish |
 
 ```text
-                 2 ─── 20 cm ───> 3
-                 ↑                 │
-               15 cm             15 cm
-                 │                 ↓
-Start ─20 cm───> 1                 4
+                  2 ── 20 cm ──> 3
+                  ↑             │
+                15 cm         15 cm
+                  │             ↓
+Start ── 20 cm ──> 1             4
 ```
 
-You can refresh your memory of the library functions by revisiting the previous lessons.
+## Check your work
 
-**Hint:** Break the path down into small steps. Write code for the first leg, run it, test it, and then add the next leg.
+Practise one segment at a time. At checkpoint 4 the rover should be level with its starting point and facing down. Submit the full route for grading.
 
-## Conclusion
-
-Mission accomplished! You have successfully programmed a multi-step autonomous route and learned to keep your code clean with comments.
-
-You have completed the Basic Training! Continue to **Motors, Loops & Functions** in Moodle to make your movement programs more reusable.
+Open **Motors, Loops & Functions** in Moodle to continue.

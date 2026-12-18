@@ -3,7 +3,7 @@ index: 16
 module: module_3
 task: processing_sensor_data
 previous: conditional_logic
-next: reading_multiple_sensors
+next: arrays_and_elif
 ---
 
 # Mission 3.3 Processing Sensor Data
@@ -16,7 +16,7 @@ Learn how to use comparison operators, understand Boolean values (`True`/`False`
 ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)
 
 ## Introduction
-In the last mission, you hardcoded a specific number directly into your `if` statement to stop the robot. But what if the lighting conditions in the testing facility change? You would have to hunt through hundreds of lines of code to change that number everywhere! 
+In the last mission, you hardcoded a specific number directly into your `if` statement to stop the robot. But what if the lighting conditions in the testing facility change? You would have to hunt through hundreds of lines of code to change that number everywhere!
 
 Furthermore, the robot's main navigation computer doesn't care if the sensor reads `245` or `12`. It only needs a simple answer: *"Is there a line here? Yes or No?"* Today, we will introduce Booleans and Comparison Operators to give our rover clear, binary answers.
 
@@ -27,7 +27,7 @@ A **threshold** is a specific numerical value that acts as a dividing line betwe
 
 ```python
 # If the lighting changes, you only change this ONE line at the top!
-THRESHOLD = 200
+THRESHOLD = 900
 ```
 
 ### 2. Comparison Operators
@@ -42,7 +42,7 @@ To make decisions, Python needs to compare values. We do this using mathematical
 When Python compares two numbers (e.g., `50 < 100`), the result is always a special data type called a **Boolean**. A Boolean can only have one of two values: `True` (Yes) or `False` (No). *Note: In Python, these must always start with a capital letter!*
 
 ### 4. Encapsulating Logic
-We can build a custom function that reads a value, uses a comparison operator, and **returns** a Boolean. This separates the sensing from the acting. 
+We can build a custom function that reads a value, uses a comparison operator, and **returns** a Boolean. This separates the sensing from the acting.
 
 Here is an example of how this logic works for a collision system (do not copy this for your line sensor, this is just an example!):
 
@@ -61,7 +61,7 @@ Now, whenever you need to know if the robot is about to crash, you simply call r
 Your rover must perform an active scan of the lunar surface. Write a program that defines a scanning function, moves the rover forward in small steps, and prints an alert when it detects geological layers using the central sensors.
 
 **Requirements:**
-1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`. 
+1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`.
 2. **Starting settings:** Use `distance = 1` cm, `threshold = 900`, and Octoliner sensitivity `243`. The scan covers 15 cm in 15 steps. Print alerts only for measured values greater than 900. At least two readings above the threshold must be reported while crossing the marked layer.
 3. **The Scanning Loop:** Inside the function, create a `for` loop that repeats 15 times. In each iteration:
     * Move the robot forward by the `distance` parameter.

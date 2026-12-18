@@ -16,8 +16,8 @@ Understand the mathematical concept of Proportional Control and write a P-contro
 ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)
 
 ## Introduction
-Your Upgraded Relay Controller in the last mission was smart, but it still wobbled. Why? 
-Because it still turned at a *fixed* speed, regardless of the situation. Whether the rover drifted 2 millimeters or 5 centimeters off the line, it applied the exact same turning force. 
+Your Upgraded Relay Controller in the last mission was smart, but it still wobbled. Why?
+Because it still turned at a *fixed* speed, regardless of the situation. Whether the rover drifted 2 millimeters or 5 centimeters off the line, it applied the exact same turning force.
 
 Imagine driving a car on a highway. If you drift slightly from the center of your lane, you don't instantly yank the steering wheel all the way to the side! You make a *small* correction. If you drift significantly, you make a *larger* correction.
 
@@ -26,13 +26,13 @@ This natural driving logic is called a **Proportional Controller (P-Controller)*
 ## Theory
 
 ### 1. The Amplification Problem
-Our `track_line()` function gives us an Error value from `-1.0` to `1.0`. 
+Our `track_line()` function gives us an Error value from `-1.0` to `1.0`.
 If the rover's base speed is `25`, and the Error is `0.5`, what happens if we just add the Error to the speed? The new speed becomes `25.5`. That tiny difference will not turn the robot at all.
 
 To turn this small decimal Error into a strong motor command, we must amplify it by multiplying it by a constant number. In control theory, this amplifier is called the **Proportional Coefficient**, or *K_p*.
 
 ### 2. The Math of Steering
-The formula for a Proportional Controller is beautiful in its simplicity. 
+The formula for a Proportional Controller is beautiful in its simplicity.
 
 First, we calculate the required steering power *P* using our coefficient *K_p*: **P = K_p * Error**
 
@@ -50,7 +50,6 @@ Because the left wheel is now spinning at `40` and the right wheel at `10`, the 
 ## Assignment
 
 Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames.
-
 Write a Proportional Control loop to navigate the track. You will replace your bulky `if/elif/else` steering blocks with just three elegant lines of mathematical code.
 
 **Requirements:**
@@ -70,7 +69,7 @@ Write a Proportional Control loop to navigate the track. You will replace your b
 Finish before the rover’s automatic safety stop at 70 seconds. Execute the code! Watch closely. The rover should navigate the track much smoother than before, automatically adjusting its turn sharpness.
 
 ## Conclusion
-Brilliant! You have successfully implemented a Proportional Controller. 
+Brilliant! You have successfully implemented a Proportional Controller.
 
 Look at your code: you replaced complicated logical conditions with pure, elegant mathematics. The rover now makes repeated, calculated adjustments as it reads the line.
 

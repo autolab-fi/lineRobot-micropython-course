@@ -6,7 +6,7 @@ previous: proportional_control
 next: art_of_debugging
 ---
 
-# Mission 5.5 Adaptive Speed 
+# Mission 5.5 Adaptive Speed
 
 **Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
@@ -16,15 +16,15 @@ Make the rover race-ready by implementing an Adaptive Speed algorithm that autom
 ![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red)
 
 ## Introduction
-Your Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`. 
+Your Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`.
 If you set the speed to `30`, the robot easily navigates sharp corners, but crawls agonizingly slowly on straightaways. If you increase the speed to `80`, it flies down the straights but crashes on the first sharp turn because it's going too fast to steer!
 
 Think about real racing drivers. They don't press the gas pedal identically the whole track. They accelerate on the straights and hit the brakes *before* entering a turn. Today, we will teach your rover to do exactly that.
 
 ## Theory
 ### 1. Absolute Error (`abs`)
-To know *when* to brake, the robot needs to know if it's approaching a turn. 
-Our Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error. 
+To know *when* to brake, the robot needs to know if it's approaching a turn.
+Our Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error.
 
 Python has a built-in function called `abs()` (Absolute Value) that removes the minus sign:
 * `abs(-0.8)` becomes `0.8`
@@ -40,7 +40,6 @@ Instead of a fixed `base_speed`, we will calculate a `dynamic_speed` every singl
 ## Assignment
 
 Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 60 seconds.
-
 Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
 
 **Requirements:**
@@ -58,7 +57,7 @@ Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
 If the rover repeatedly loses the line on a bend, try `max_speed = 32` with `kp = 25` and `braking_force = 20`. Keep the five-reading stop enabled.
 
 **The Tuning Challenge (Optional):**
-Once your rover is successfully completing lap, it’s time to push the physics to the limit! Remember that the absolute maximum power the motors can accept is `100`. 
+Once your rover is successfully completing lap, it’s time to push the physics to the limit! Remember that the absolute maximum power the motors can accept is `100`.
 
 Change one parameter at a time and observe how the rover reacts:
 * **The Steering Test:** Compare small changes to `kp` while keeping the starting maximum speed. Observe how smoothly the rover follows the bends.

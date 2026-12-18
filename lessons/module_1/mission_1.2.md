@@ -12,51 +12,37 @@ next: license_to_drive
 
 ## Objective
 
-Understand the concept of a "Robot Object" and execute your first movement code.
+Create a Python object that controls the rover and make it drive forward for **3 seconds**.
 
 ![Beginner](https://img.shields.io/badge/Difficulty-Beginner-green)
-
-## Introduction
-
-In this lesson, you will initiate the robot's movement. But before we push the button, we need to understand *who* receives our commands.
-
-Behold the mighty rover who will assist you in learning:
 
 ![Picture of the robot](https://github.com/autolab-fi/lineRobot-micropython-course/blob/main/images/module-1/robot.jpg?raw=true)
 
 
-## Theory: The Digital Twin
+## How Python controls the rover
 
-Computers don't know what a "rover" is until we tell them. In Python, we create a specific software representation of our hardware.
+The `lineRobot` library provides a class called `Robot`. A class defines what an object can do. Calling `Robot()` creates an object. In the following line, `robot` is the name you give that object.
 
-Look at this line of code:
 ```python
 robot = Robot()
 ```
 
-Here is what happens:
-1. **`Robot()`** refers to the **Class** (the blueprint or instructions on how to build a robot).
-2. **`robot`** is the **Object** (the specific robot we just created).
-
-Think of it this way: `Robot()` is the factory, and `robot` is the specific machine that rolled off the assembly line. We will send all our commands to this `robot`.
+Python distinguishes uppercase and lowercase letters. In `robot.move_forward_seconds(3)`, the part before the dot identifies the object. The part after the dot tells it what to do. The number in parentheses sets the duration in seconds.
 
 ## Assignment
 
-Now, let's bring this object to life.
-
-1. Copy the code provided below and paste it into the code editor.
+1. Copy the full program into the editor.
 
 ```python
 from lineRobot import Robot
 
 robot = Robot()
-
 robot.move_forward_seconds(3)
 ```
 
-2. Upload the program to the robot.
-3. Observe the program execution results in the output and on the video feed.
+2. Select **Test in simulator** to practise. Watch the rover move forward and stop.
+3. Submit the program using one of the graded options above.
 
-## Conclusion
+## Check your work
 
-Wasn't hard, was it? A tiny code though a giant leap towards building your robotics skillset. You have successfully acquired the skill to make the robot move. Now, you can proceed to the next lesson!
+This program has no `print()` call, so a quiet Output panel is normal. Check the motion and the verification result. If you see a name error, compare the spelling and capitalization of `Robot` and `robot` with the example.

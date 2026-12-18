@@ -52,9 +52,12 @@ robot.turn_left_angle(turn_angle)
 
 ## Assignment
 
-It's time to test the steering mechanism. You need to perform a sequence of maneuvers using both standard commands and variables.
-Write code for the robot to **turn right, then turn left, and finally turn left again by 145 degrees**.
+Keep the rover in place and make these three turns in order.
 
-## Conclusion
+1. Turn right by 90° using the standard right turn.
+2. Turn left by 90° using the standard left turn. The rover should face its original direction again.
+3. Store **145** in a variable and pass that variable to `turn_left_angle()` for the final left turn.
 
-Congratulations! Now you can move the robot in any direction! This skill will prove very useful in the next lesson.
+## Check your work
+
+Watch the direction after each turn. The final heading should be 145° to the left of the original heading. In the next activity you will combine turns with straight segments.

@@ -20,7 +20,7 @@ Learn to store data using variables, perform basic arithmetic, and use these var
 
 In previous missions, you typed specific numbers directly into the command like `robot.move_forward_distance(20)`. This works for simple tasks, but what if your program becomes huge and you need to change that distance in ten different places?
 
-In this mission, we introduce **Variables**. Think of them as labeled boxes where you can store information. instead of memorizing the number "20", you label a box "distance" and put "20" inside. When you need the number, you just ask for the box.
+In this mission, we introduce **Variables**. Think of them as labeled boxes where you can store information. Instead of memorizing the number "20", you label a box "distance" and put "20" inside. When you need the number, you just ask for the box.
 
 ## Theory
 
@@ -35,7 +35,7 @@ Now, whenever Python sees the word `distance`, it treats it as the number `50`.
 ### 2. Data Types
 Computer programs use different types of data. Today we focus on two:
 
-* **Integer (`int`):** Whole numbers without a decimal point. used for counting or simple steps.
+* **Integer (`int`):** Whole numbers without a decimal point. Used for counting or simple steps.
     * Example: `speed = 20`
 * **Float (`float`):** Floating-point numbers (decimals). Used for precise measurements.
     * Example: `precise_distance = 15.5`
@@ -55,7 +55,7 @@ robot.move_forward_distance(step)
 ```
 
 ### 4. The `print()` function
-Robots need to talk back to us. The `print()` command writes text to the Robot MQTT log - next to the robot in the video. You can print text and variables together by separating them with commas.
+Robots need to talk back to us. The `print()` command writes text to the Output panel. You can print text and variables together by separating them with commas.
 
 ```python
 dist = 100
@@ -74,7 +74,10 @@ Let's make the robot smarter. Instead of writing numbers inside the functions, y
 4. Calculate the total distance traveled (backward + forward) and save it in a new variable.
 5. Print the message: `"Total distance:", <your_variable>, "cm"`.
 
-**Example structure:**
+**Example structure**
+
+Complete the starter code in the editor. The ellipses below mark parts you need to supply. Do not copy them into your program.
+
 ```python
 from lineRobot import Robot
 robot = Robot()
@@ -92,7 +95,7 @@ total = back_dist + ...
 print("Total distance:", total, "cm")
 ```
 
-Good luck, programmer!
+Check that Output contains `Total distance: 35.5 cm`. Add the lengths of both legs even though the directions are opposite.
 
 ## Conclusion
 

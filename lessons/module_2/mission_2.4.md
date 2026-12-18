@@ -16,9 +16,9 @@ Learn how to use **for** loops to create complex movement patterns by using the 
 ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)
 
 ## Introduction
-In the last mission, you created a function. If our goal was to drive in a square, we could achieve it by calling that previous function four times. But what if you need to repeat an action 100 times? Or what if you want each movement to be slightly faster or longer than the previous one?
+A rover driving around a square repeats two actions four times. It travels one side and turns right by 90°. What if the mission calls for ten sides, each shorter than the previous one?
 
-This is where **For Loops** shine. They don't just repeat code; they provide a **counter**-a variable that updates itself automatically on every "lap" of the loop.
+A **for loop** lets you repeat a block of commands. The loop variable can also help you calculate a different distance for each side.
 
 ## Theory
 
@@ -28,10 +28,10 @@ If you want to repeat a command, you could just copy-paste it. But:
 * **Flexibility:** Loops give you a "counter" variable (usually called `i`) that changes its value in every iteration.
 
 ### 2. How the "For" Loop Works
-A `for` loop follows a specific structure in Python: `for variable in sequence:`. 
+A `for` loop follows a specific structure in Python: `for variable in sequence:`.
 
 * **The Variable (`i`):** Think of `i` as a temporary "container". In every "lap" (iteration), Python takes the next number from your sequence and puts it into this container.
-* **The `range()` function:** This is what creates the list of numbers. By default, `range(5)` creates the sequence: `0, 1, 2, 3, 4`. 
+* **The `range()` function:** This is what creates the list of numbers. By default, `range(5)` creates the sequence: `0, 1, 2, 3, 4`.
 * **The Body (Indentation):** Python uses indentation to know which commands belong to the loop. When the code reaches the last indented line, it jumps back to the top, updates `i` with the next number, and starts again.
 
 **Example of the counter in action:**
@@ -68,17 +68,14 @@ robot.stop()
 Here, we wrote the command once, but because of `i`, the robot behaves differently every time the loop runs.
 
 ## Assignment
-Your rover has been assigned to scan a landing site by driving in a **Square Spiral**. You must start from a large square and slowly "wind" inward toward the center.
-
-## Assignment: The Spiral Scan
 Your rover must scan the landing zone by driving in a **Square Spiral**. You will start with a wide perimeter and "wind" inward toward the center.
 
 **Requirements:**
 * **Initial Distance:** Start with a side length of **60 cm**.
 * **Step:** Decrease the distance by **5 cm** on every turn.
 * **Repetition:** Use a `for` loop to perform exactly **10 turns**.
-* **The Pattern:** Your distances should follow this sequence: 60, 55, 50, 45...
-* **Navigation:** Use `move_forward_distance()` and `turn_right_angle(90)`.
+* **The Pattern:** Your distances should follow this sequence: 60, 55, 50, 45, 40, 35, 30, 25, 20, 15 cm.
+* **Navigation:** Use `move_forward_distance()` and `turn_right_angle(90)`. Turn after every side, including the last one. Call `robot.stop()` after the loop.
 
 **Hint:** Think about how the variable `i` grows (0, 1, 2...). You can use a mathematical formula involving `i` or overwrite your distance variable inside the loop. Both ways work!
 

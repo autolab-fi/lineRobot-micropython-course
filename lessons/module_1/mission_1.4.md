@@ -3,7 +3,7 @@ index: 4
 module: module_1
 task: directional_movement
 previous: license_to_drive
-next: python_variables_&_commands
+next: python_variables_commands
 ---
 
 # Mission 1.4 Directional Movement
@@ -12,28 +12,25 @@ next: python_variables_&_commands
 
 ## Objective
 
-Explore functions for moving the robot a specific distance.
+Drive **35 cm backward** and then **20 cm forward**. Keep the rover facing its original direction.
 
 ![Beginner](https://img.shields.io/badge/Difficulty-Beginner-green)
 
-## Introduction
+## From time to distance
 
-In the past two lessons, we've utilized only one function from the lineRobot library. It's now time to introduce additional functions for controlling the robot: moving backward and moving forward, where the parameter is not the number of seconds but the distance.
+In the previous lesson you set the duration in seconds. Here you specify a distance in centimetres. The method name determines the direction, so the distance is positive in both calls.
 
-## Theory
+| Command | Action |
+|---|---|
+| `robot.move_backward_distance(d)` | Reverse by `d` centimetres |
+| `robot.move_forward_distance(d)` | Drive forward by `d` centimetres |
 
-In the previous lesson, you gained insight into **functions** and **parameters**. You used the **move_forward_seconds(seconds)** function, with the parameter representing the duration of robot movement in seconds. However, for precise control over the robot's position on the map, we need functions that allow movement based on distance in centimeters.
-
-**robot.move_forward_distance(dist)** - A function for moving the robot forward by the number of centimeters specified by the parameter **dist**.
-**robot.move_backward_distance(dist)** - A function for moving the robot backward by the number of centimeters specified by the parameter **dist**.
-
-# Robot directions:
-![robot_directions](https://api.ondroid.org/media/courses/9/images/module-1/robot_directions.png)
+![Rover movement directions](https://api.ondroid.org/media/courses/9/images/module-1/robot_directions.png)
 
 ## Assignment
 
-Write a program for the robot to move **backward 35** centimeters and then **forward 20** centimeters. Good luck!
+Import the `Robot` class and create a robot object. Use the two distance commands above, replacing `d` with the distance for each leg. Start with the backward movement.
 
-## Conclusion
+## Check your work
 
-Congratulations! You have gained knowledge about two crucial functions of the library that will prove valuable in the upcoming lessons.
+The rover travels 55 cm in total and finishes about 15 cm behind its starting position. A single 15 cm movement skips the two required legs.

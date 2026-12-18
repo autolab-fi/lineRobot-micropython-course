@@ -16,15 +16,15 @@ Learn how to process raw sensor data, understand color normalization, and write 
 ![Intermediate](https://img.shields.io/badge/Difficulty-Intermediate-orange)
 
 ## Introduction
-In the previous mission, your rover successfully scanned the terrain and printed raw RGB (Red, Green, Blue) values. However, raw numbers are hard for humans to read, and even harder for a robot to use for making decisions. 
+In the previous mission, your rover successfully scanned the terrain and printed raw RGB (Red, Green, Blue) values. However, raw numbers are hard for humans to read, and even harder for a robot to use for making decisions.
 
-If we want the rover to say "I found Green!" instead of "R:165 G:174 B:142", we need to teach its brain how to interpret those numbers. 
+If we want the rover to say "I found Green!" instead of "R:165 G:174 B:142", we need to teach its brain how to interpret those numbers.
 
 ## Theory
 
 ### 1. The Illumination Problem
-You might think we can just say: `if r > 150: print("Red")`. But there is a huge problem: **lighting changes**. 
-If the rover drives into a shadow, the raw values for *all* colors will drop. The sensor might read `R:80 G:20 B:20`. The red value is low (80), but the object is still clearly red! 
+You might think we can just say: `if r > 150: print("Red")`. But there is a huge problem: **lighting changes**.
+If the rover drives into a shadow, the raw values for *all* colors will drop. The sensor might read `R:80 G:20 B:20`. The red value is low (80), but the object is still clearly red!
 
 To fix this, we don't look at the raw numbers. We look at the **proportions** (ratios).
 
@@ -49,9 +49,9 @@ def detect_color_name(r, g, b):
 ## Assignment
 Your task is to upgrade your Linear Scanner from the previous mission. You will create a custom Python function that uses math to convert raw RGB data into a specific color name ("Red", "Green", or "Floor"), and then apply it to your scanning loop.
 
-**⚠️ WARNING: The Illumination Trap!** The grey lunar floor under the lab lights might reflect more red light than you expect (sometimes over 40% of the total light). 
-* Do not just guess the numbers! 
-* Look at the raw data logs from your Mission 4.3 scan and use a calculator to find the exact `r_ratio` of the floor versus the Red zone. 
+**⚠️ WARNING: The Illumination Trap!** The grey lunar floor under the lab lights might reflect more red light than you expect (sometimes over 40% of the total light).
+* Do not just guess the numbers!
+* Look at the raw data logs from your Mission 4.3 scan and use a calculator to find the exact `r_ratio` of the floor versus the Red zone.
 * Set your `if r_ratio > ___` threshold high enough to ignore the floor, but low enough to detect the real Red zone.
 
 **Requirements:**

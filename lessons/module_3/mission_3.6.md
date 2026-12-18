@@ -74,9 +74,17 @@ while True:
             print("Line lost. Stop and check the starting position.")
             break
 
+    if left_speed == 0 and right_speed == 0:
+        robot.stop()
+        print("Complete the steering branch before running.")
+        break
     robot.run_motors_speed(left_speed, right_speed)
     time.sleep(0.02)
 ```
+
+## If the rover stops immediately
+
+Replace only the three marked speed pairs. A zero pair stops both wheels. Keep one motor command at the bottom of the loop. Extra calls, reverse speeds or long pauses inside a branch can interrupt steering before the next sensor reading.
 
 ## Next step
 You have closed the control loop: the Artemis rover reads the ground and changes its steering without waiting for Mission Control. Later, `track_line()` will combine all eight sensor readings into a signed position estimate for more precise controllers.

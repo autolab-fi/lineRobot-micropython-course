@@ -2,7 +2,7 @@
 index: 14
 module: module_3
 task: intro_to_octoliner
-previous: while_loops
+previous: encoder_theory
 next: conditional_logic
 ---
 
@@ -23,7 +23,7 @@ Today, we are activating the rover's primary optical system: the Octoliner senso
 ## Theory
 
 ### 1. How IR Sensors Work
-The robot is equipped with an 8-channel line sensor connected via the I2C interface. 
+The robot is equipped with an 8-channel line sensor connected via the I2C interface.
 
 These sensors operate by emitting infrared light downward and detecting how much of it bounces back:
 * **White Surfaces:** A light surface reflects a significant amount of IR light back to the sensor. The sensor's circuitry registers this strong reflection as a **low** numerical value (around 50-80).
@@ -44,7 +44,7 @@ from octoliner import Octoliner
 import time
 
 # Initialize I2C with appropriate pins for your board
-i2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000) 
+i2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)
 
 # Create Octoliner instance (it has a default address of 42)
 octoliner = Octoliner()
@@ -53,10 +53,10 @@ octoliner = Octoliner()
 octoliner.begin(i2c)
 
 # Set sensor sensitivity (0-255)
-octoliner.set_sensitivity(240)
+octoliner.set_sensitivity(230)
 ```
 
-Notice the `set_sensitivity(240)` command at the end of the setup. This adjusts how strongly the sensor reacts to infrared light on a scale from 0 to 255; you might need to tweak this number depending on the ambient lighting in your testing facility to get clear readings (For our conditions, a value of 240 usually works).
+Notice the `set_sensitivity(230)` command at the end of the setup. This adjusts how strongly the sensor reacts to infrared light on a scale from 0 to 255; you might need to tweak this number depending on the ambient lighting in your testing facility to get clear readings (For our conditions, a value of 230 usually works).
 
 ### 3. Reading the Central Sensor
 While the Octoliner has an array of 8 sensors (indexed from 0 to 7), looking at all of them at once can be overwhelming. For now, we will focus solely on Sensor 3, which is located near the center of the rover.

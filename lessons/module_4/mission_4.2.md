@@ -6,7 +6,7 @@ previous: python_lists
 next: color_sensor_basics
 ---
 
-# Mission 4.2 Telemetry 
+# Mission 4.2 Telemetry
 
 **Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
@@ -18,7 +18,7 @@ Learn how to track real-world execution time, perform mathematical operations to
 ## Introduction
 Welcome back to Mission Control! While your rover executes its routes, it must constantly report its status and sensor data back to the base-a process known as **telemetry**.
 
-In previous modules, you printed basic messages by separating text and variables with commas, like `print("Total distance:", total)`. While this is fine for simple reading, it automatically inserts unwanted spaces and quickly becomes a confusing mess of quotation marks when you try to format multiple variables like `print("name=", name, ";dist=", dist)`. 
+In previous modules, you printed basic messages by separating text and variables with commas, like `print("Total distance:", total)`. While this is fine for simple reading, it automatically inserts unwanted spaces and quickly becomes a confusing mess of quotation marks when you try to format multiple variables like `print("name=", name, ";dist=", dist)`.
 
 Automated dashboards require data to be sent in an exact, strict format to parse it correctly. Today, you will learn a much cleaner Python tool to construct these complex messages. Furthermore, instead of just broadcasting static numbers, you will generate real physical telemetry by using a digital stopwatch to calculate the rover's actual speed!
 
@@ -68,7 +68,6 @@ Your task is to conduct a speed test. You will command the rover to drive a spec
 4. Declare two additional variables for the report: a string `robot_name` (e.g., "Artemis-1") and a boolean `is_ready` (set to `True`).
 5. Output the results using a single `print()` call with an **f-string**. The output must strictly match this format:
   `STATUS:name=<your_robot_name>;dist=<your_distance>;time=<your_duration>;speed=<your_speed>;ready=<is_ready_status>`
-
 
 ## Conclusion
 You measured the travel time for 40 cm and calculated the rover’s average speed. Multiply the reported speed by the duration to check your result. The product should be close to 40 cm (within 2.5% for rounding). The robot check finishes as soon as it confirms the movement and a valid report.

@@ -37,7 +37,7 @@ In the `lineRobot` library, you already used `run_motors_speed()` which takes pe
 * **`robot.run_motor_left(pwm_value)`**: Sends a raw PWM signal to the left motor. The value ranges from `-1023` to `1023`. Positive values rotate the wheel forward, negative values rotate it backward.
 * **`robot.run_motor_right(pwm_value)`**: Works exactly the same way for the right motor, taking values from `-1023` to `1023`.
 
-**IMPORTANT!** These functions only *start* the motors; they do not stop them. To stop the individual motors, you can use **`robot.stop_motor_left()`** and **`robot.stop_motor_right()`**, or just use the general **`robot.stop()`** to cut power to both.
+These functions start the motors and leave them running. Use `robot.stop()` at the end of this exercise.
 
 ## Assignment
 In this lesson, we encourage you to experiment with the differential drive and fix the hardware drift!
@@ -47,9 +47,9 @@ Write a program that makes the robot drive straight for **at least 3 seconds wit
 **Requirements:**
 1. You **cannot** use the built-in library functions like `move_forward_distance`, `move_forward_speed_distance`, or `move_forward_seconds`.
 2. Use the individual `run_motor_left()` and `run_motor_right()` functions.
-3. Stop the motors afterward.
+3. Finish with `robot.stop()` to stop both motors.
 
-Start with `time.sleep(3)`. Verification measures actual movement: camera sampling and motor response can make this duration differ from the sleep value. If measured movement is too short, adjust the delay. Both the physical and simulator checks require at least 3 seconds of straight movement; there is no narrow upper time tolerance. Keep the run short and within the track.
+Start with `time.sleep(3)`. Both checks require at least 3 seconds of straight movement. If the camera measures a shorter run, adjust the delay slightly and stay within the track.
 
 *Hint: You will likely have to run the program multiple times, adjusting the left and right raw PWM values individually (for example, 500 and 460) to achieve a perfectly straight line!*
 

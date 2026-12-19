@@ -56,7 +56,7 @@ The Editor already contains a diagnostic program. Read the four commands that st
 
 If the diagnostic is missing, save a copy of any edits you want to keep before restoring the starter code with **Reset** in the Editor.
 
-The simulator checks the diagnostic sequence and its final message. The physical check confirms the connection. Across the course, 20 core activities accept either target and nine require physical verification. Read the **Completion** line in each lesson.
+The simulator checks the diagnostic sequence and its final message. The physical check verifies the submitted commands and waits for the completion message. Across the course, 20 core activities accept either target and nine require physical verification. Read the **Completion** line in each lesson.
 
 ![HAMK simulator view for practising robot movement](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/module-1/hamk-simulator-20261009.png)
 

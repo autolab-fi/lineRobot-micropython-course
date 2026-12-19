@@ -50,7 +50,7 @@ You have been handed a "Spaghetti Script" that successfully follows the line and
     * `apply_movement()` - To handle the motor commands.
 4.  **The Clean Loop:** Simplify the `while True` loop so it only manages the high-level mission logic.
 
-Keep the supplied five-reading line-loss filter. The rover must pass all three marked checkpoints in order.
+Keep the supplied five-reading line-loss filter. The rover must pass all three marked checkpoints in order. For full credit, report at least one mineral detected by the colour sensor. Use the supplied colour ratios, including both parts of the blue test. Under warm lighting a blue patch can increase the blue share while reducing the red share. Print `Mineral Detected:` followed by the measured colour name. If the total is zero, return `Unknown` without reporting a mineral.
 
 ## Conclusion
 Excellent work, Architect! The robot still drives exactly the same, but the code is now "Space-Grade." By separating the **Settings** (Constants) from the **Logic** (Functions), you've made your rover significantly more stable and much easier to upgrade for future missions.

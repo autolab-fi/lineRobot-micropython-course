@@ -9,107 +9,637 @@
     "sandbox": {
       "mode": "simulation-and-lab",
       "timeoutSec": 20,
-      "checks": [{ "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "welcome": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance", "move_backward_distance", "turn_left", "turn_right"], "requiredFeatures": ["print"] },
-        { "type": "move-distance-sequence", "steps": [{ "distanceCm": 15 }, { "distanceCm": -15 }] },
-        { "type": "turn-sequence", "steps": [{ "angleDeg": 90 }, { "angleDeg": -90 }] },
-        { "type": "stdout-regex", "pattern": "(?:^|\\n)DIAGNOSTIC COMPLETE\\. SYSTEMS NOMINAL\\.(?:\\n|$)" },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance",
+            "move_backward_distance",
+            "turn_left",
+            "turn_right"
+          ],
+          "requiredFeatures": [
+            "print"
+          ]
+        },
+        {
+          "type": "move-distance-sequence",
+          "steps": [
+            {
+              "distanceCm": 15
+            },
+            {
+              "distanceCm": -15
+            }
+          ]
+        },
+        {
+          "type": "turn-sequence",
+          "steps": [
+            {
+              "angleDeg": 90
+            },
+            {
+              "angleDeg": -90
+            }
+          ]
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)DIAGNOSTIC COMPLETE\\. SYSTEMS NOMINAL\\.(?:\\n|$)"
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "test_drive": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "program-finished" }, { "type": "move-time-sequence", "steps": [{ "direction": 1, "durationSec": 3, "toleranceSec": 0.1 }] }]
+      "checks": [
+        {
+          "type": "program-finished"
+        },
+        {
+          "type": "move-time-sequence",
+          "steps": [
+            {
+              "direction": 1,
+              "durationSec": 3,
+              "toleranceSec": 0.1
+            }
+          ]
+        }
+      ]
     },
     "license_to_drive": {
       "mode": "simulation-and-lab",
-      "initialPose": { "xM": 0.20, "yM": 0.50, "headingRad": 0 },
-      "checks": [{ "type": "program-finished" }, { "type": "move-time-sequence", "steps": [{ "direction": 1, "durationSec": 5, "toleranceSec": 0.1 }] }]
+      "initialPose": {
+        "xM": 0.2,
+        "yM": 0.5,
+        "headingRad": 0
+      },
+      "checks": [
+        {
+          "type": "program-finished"
+        },
+        {
+          "type": "move-time-sequence",
+          "steps": [
+            {
+              "direction": 1,
+              "durationSec": 5,
+              "toleranceSec": 0.1
+            }
+          ]
+        }
+      ]
     },
     "directional_movement": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "program-finished" }, { "type": "move-distance-sequence", "steps": [{ "distanceCm": -35, "toleranceCm": 0.5 }, { "distanceCm": 20, "toleranceCm": 0.5 }] }]
+      "checks": [
+        {
+          "type": "program-finished"
+        },
+        {
+          "type": "move-distance-sequence",
+          "steps": [
+            {
+              "distanceCm": -35,
+              "toleranceCm": 0.5
+            },
+            {
+              "distanceCm": 20,
+              "toleranceCm": 0.5
+            }
+          ]
+        }
+      ]
     },
     "maneuvering": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "program-finished" }, { "type": "turn-sequence", "steps": [{ "angleDeg": -90, "toleranceDeg": 1 }, { "angleDeg": 90, "toleranceDeg": 1 }, { "angleDeg": 145, "toleranceDeg": 1 }] }, { "type": "non-literal-turn-angle", "direction": "left" }]
+      "checks": [
+        {
+          "type": "program-finished"
+        },
+        {
+          "type": "turn-sequence",
+          "steps": [
+            {
+              "angleDeg": -90,
+              "toleranceDeg": 1
+            },
+            {
+              "angleDeg": 90,
+              "toleranceDeg": 1
+            },
+            {
+              "angleDeg": 145,
+              "toleranceDeg": 1
+            }
+          ]
+        },
+        {
+          "type": "non-literal-turn-angle",
+          "direction": "left"
+        }
+      ]
     },
     "python_variables_commands": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "program-finished" }, { "type": "move-distance-sequence", "steps": [{ "distanceCm": -20.5, "toleranceCm": 0.5 }, { "distanceCm": 15, "toleranceCm": 0.5 }] }, { "type": "source-code", "requiredFeatures": ["float-assignment", "int-assignment", "addition", "print"] }, { "type": "stdout-regex", "pattern": "(?:^|\\n)Total distance:\\s*35\\.5\\s+cm(?:\\n|$)" }]
+      "checks": [
+        {
+          "type": "program-finished"
+        },
+        {
+          "type": "move-distance-sequence",
+          "steps": [
+            {
+              "distanceCm": -20.5,
+              "toleranceCm": 0.5
+            },
+            {
+              "distanceCm": 15,
+              "toleranceCm": 0.5
+            }
+          ]
+        },
+        {
+          "type": "source-code",
+          "requiredFeatures": [
+            "float-assignment",
+            "int-assignment",
+            "addition",
+            "print"
+          ]
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)Total distance:\\s*35\\.5\\s+cm(?:\\n|$)"
+        }
+      ]
     },
     "electric_motors": {
       "mode": "simulation-and-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["run_motors_speed", "stop"], "forbiddenMethods": ["turn_left", "turn_right", "move_forward_distance", "move_backward_distance", "move_forward_seconds", "move_backward_seconds"] }, { "type": "wheel-drive", "minimumDurationSec": 0.1, "maximumDurationSec": 8, "requireForward": true }, { "type": "final-position", "xM": 1.15, "yM": 0.54, "toleranceM": 0.1 }, { "type": "motor-command-range", "minimumPercent": 1, "maximumPercent": 100 }, { "type": "robot-stopped" }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "run_motors_speed",
+            "stop"
+          ],
+          "forbiddenMethods": [
+            "turn_left",
+            "turn_right",
+            "move_forward_distance",
+            "move_backward_distance",
+            "move_forward_seconds",
+            "move_backward_seconds"
+          ]
+        },
+        {
+          "type": "wheel-drive",
+          "minimumDurationSec": 0.1,
+          "maximumDurationSec": 8,
+          "requireForward": true
+        },
+        {
+          "type": "final-position",
+          "xM": 1.15,
+          "yM": 0.54,
+          "toleranceM": 0.1
+        },
+        {
+          "type": "motor-command-range",
+          "minimumPercent": 1,
+          "maximumPercent": 100
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "differential_drive": {
       "mode": "simulation-and-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["run_motor_left", "run_motor_right"], "requiredAnyMethods": [["stop", "stop_motor_left"], ["stop", "stop_motor_right"]], "forbiddenMethods": ["move_forward_distance", "move_forward_speed_distance", "move_forward_seconds", "move_backward_distance", "move_backward_seconds", "turn_left", "turn_right"] }, { "type": "wheel-drive", "minimumDurationSec": 3.0, "maximumHeadingDeviationDeg": 10, "requireForward": true }, { "type": "robot-stopped" }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "run_motor_left",
+            "run_motor_right"
+          ],
+          "requiredAnyMethods": [
+            [
+              "stop",
+              "stop_motor_left"
+            ],
+            [
+              "stop",
+              "stop_motor_right"
+            ]
+          ],
+          "forbiddenMethods": [
+            "move_forward_distance",
+            "move_forward_speed_distance",
+            "move_forward_seconds",
+            "move_backward_distance",
+            "move_backward_seconds",
+            "turn_left",
+            "turn_right"
+          ]
+        },
+        {
+          "type": "wheel-drive",
+          "minimumDurationSec": 3.0,
+          "maximumHeadingDeviationDeg": 10,
+          "requireForward": true
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "defining_functions": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["stop"], "requiredAnyMethods": [["run_motors_speed", "run_motor_left"], ["run_motors_speed", "run_motor_right"]], "forbiddenMethods": ["turn_left", "turn_right", "turn_left_angle", "turn_right_angle", "move_forward_distance"], "minimumFunctionDefinitions": 1, "requireCalledDefinedFunction": true },
-        { "type": "independent-wheel-control" },
-        { "type": "final-heading-change", "angleDeg": 180, "toleranceDeg": 15 },
-        { "type": "robot-stopped" },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "stop"
+          ],
+          "requiredAnyMethods": [
+            [
+              "run_motors_speed",
+              "run_motor_left"
+            ],
+            [
+              "run_motors_speed",
+              "run_motor_right"
+            ]
+          ],
+          "forbiddenMethods": [
+            "turn_left",
+            "turn_right",
+            "turn_left_angle",
+            "turn_right_angle",
+            "move_forward_distance"
+          ],
+          "minimumFunctionDefinitions": 1,
+          "requireCalledDefinedFunction": true
+        },
+        {
+          "type": "independent-wheel-control"
+        },
+        {
+          "type": "final-heading-change",
+          "angleDeg": 180,
+          "toleranceDeg": 15
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "encoder_theory": {
       "mode": "simulation-and-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["reset_left_encoder", "reset_right_encoder", "run_motor_left", "run_motor_right", "stop_motor_left", "stop_motor_right", "encoder_degrees_left"], "forbiddenMethods": ["stop"], "requiredFeatures": ["math-import", "math-pi", "print"] }, { "type": "wheel-drive", "requireForward": true }, { "type": "encoder-range", "side": "left", "minimumDeg": 310, "maximumDeg": 360 }, { "type": "encoder-distance-output", "side": "left", "label": "Distance in cm:", "wheelRadiusCm": 3.21, "toleranceCm": 0.25 }, { "type": "stdout-regex", "pattern": "(?:^|\\n)Encoder degrees left:\\s*(?:3[12]\\d|3[3-5]\\d|360)(?:\\n|$)" }, { "type": "travelled-distance-range", "minimumCm": 16.5, "maximumCm": 22 }, { "type": "robot-stopped" }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "reset_left_encoder",
+            "reset_right_encoder",
+            "run_motor_left",
+            "run_motor_right",
+            "stop_motor_left",
+            "stop_motor_right",
+            "encoder_degrees_left",
+            "encoder_degrees_right"
+          ],
+          "forbiddenMethods": [
+            "stop"
+          ],
+          "requiredFeatures": [
+            "math-import",
+            "math-pi",
+            "print"
+          ]
+        },
+        {
+          "type": "wheel-drive",
+          "requireForward": true
+        },
+        {
+          "type": "encoder-range",
+          "side": "left",
+          "minimumDeg": 310,
+          "maximumDeg": 360
+        },
+        {
+          "type": "encoder-range",
+          "side": "right",
+          "minimumDeg": 310,
+          "maximumDeg": 360
+        },
+        {
+          "type": "encoder-distance-output",
+          "side": "left",
+          "label": "Distance in cm:",
+          "wheelRadiusCm": 3.21,
+          "toleranceCm": 0.25
+        },
+        {
+          "type": "travelled-distance-range",
+          "minimumCm": 16.5,
+          "maximumCm": 22
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)Encoder degrees left:\\s*(?:3[1-5]\\d(?:\\.\\d+)?|360(?:\\.0+)?)(?:\\n|$)"
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)Encoder degrees right:\\s*(?:3[1-5]\\d(?:\\.\\d+)?|360(?:\\.0+)?)(?:\\n|$)"
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "intro_to_octoliner": {
       "mode": "simulation-and-lab",
-      "checks": [{ "type": "octoliner-reading-output", "channel": 3 }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "octoliner-reading-output",
+          "channel": 3
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "conditional_logic": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["analog_read", "run_motors_speed", "stop"], "requiredFeatures": ["while-loop", "if-statement", "break-statement", "print"] }, { "type": "sensor-read", "sensor": "octoliner" }, { "type": "wheel-drive", "minimumDurationSec": 0.1, "maximumDurationSec": 5, "maximumHeadingDeviationDeg": 5, "requireForward": true }, { "type": "line-detected-stop", "minimumDistanceCm": 1 }, { "type": "stdout-regex", "pattern": "(?:^|\\n)Target found\\. Rover stopped\\.(?:\\n|$)" }, { "type": "robot-stopped" }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "analog_read",
+            "run_motors_speed",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "while-loop",
+            "if-statement",
+            "break-statement",
+            "print"
+          ]
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "octoliner"
+        },
+        {
+          "type": "wheel-drive",
+          "minimumDurationSec": 0.1,
+          "maximumDurationSec": 5,
+          "maximumHeadingDeviationDeg": 5,
+          "requireForward": true
+        },
+        {
+          "type": "line-detected-stop",
+          "minimumDistanceCm": 1
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)Target found\\. Rover stopped\\.(?:\\n|$)"
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "processing_sensor_data": {
       "mode": "simulation-or-lab",
-      "checks": [{ "type": "source-code", "requiredMethods": ["move_forward_distance", "analog_read", "set_sensitivity"], "requiredFeatures": ["int-assignment", "for-loop", "if-statement", "print"], "requiredFunctions": [{ "name": "detect_line", "parameterCounts": [2] }], "requiredFunctionCalls": ["detect_line"] }, { "type": "repeated-move-distance", "distanceCm": 1, "count": 15, "toleranceCm": 0.2 }, { "type": "octoliner-scan", "channels": [3, 4], "minimumReadsPerChannel": 15, "threshold": 900, "minimumDetections": 2, "outputText": "Found geological layers!" }, { "type": "program-finished" }]
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance",
+            "analog_read",
+            "set_sensitivity"
+          ],
+          "requiredFeatures": [
+            "int-assignment",
+            "for-loop",
+            "if-statement",
+            "print"
+          ],
+          "requiredFunctions": [
+            {
+              "name": "detect_line",
+              "parameterCounts": [
+                2
+              ]
+            }
+          ],
+          "requiredFunctionCalls": [
+            "detect_line"
+          ]
+        },
+        {
+          "type": "repeated-move-distance",
+          "distanceCm": 1,
+          "count": 15,
+          "toleranceCm": 0.2
+        },
+        {
+          "type": "octoliner-scan",
+          "channels": [
+            3,
+            4
+          ],
+          "minimumReadsPerChannel": 15,
+          "threshold": 900,
+          "minimumDetections": 2,
+          "outputText": "Found geological layers!"
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     },
     "sequential_navigation": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "minimumCommentCount": 3 },
-        { "type": "navigation-sequence", "steps": [
-          { "type": "move-distance", "distanceCm": 20 },
-          { "type": "turn", "angleDeg": 90 },
-          { "type": "move-distance", "distanceCm": 15 },
-          { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 20 },
-          { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 15 }
-        ] },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "minimumCommentCount": 3
+        },
+        {
+          "type": "navigation-sequence",
+          "steps": [
+            {
+              "type": "move-distance",
+              "distanceCm": 20
+            },
+            {
+              "type": "turn",
+              "angleDeg": 90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 15
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 20
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 15
+            }
+          ]
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "for_loops": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance", "turn_right_angle", "stop"], "requiredFeatures": ["for-loop"] },
-        { "type": "navigation-sequence", "steps": [
-          { "type": "move-distance", "distanceCm": 60 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 55 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 50 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 45 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 40 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 35 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 30 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 25 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 20 }, { "type": "turn", "angleDeg": -90 },
-          { "type": "move-distance", "distanceCm": 15 }, { "type": "turn", "angleDeg": -90 }
-        ] },
-        { "type": "robot-stopped" },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance",
+            "turn_right_angle",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "for-loop"
+          ]
+        },
+        {
+          "type": "navigation-sequence",
+          "steps": [
+            {
+              "type": "move-distance",
+              "distanceCm": 60
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 55
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 50
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 45
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 40
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 35
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 30
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 25
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 20
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 15
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            }
+          ]
+        },
+        {
+          "type": "robot-stopped"
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "arrays_and_elif": {
@@ -257,6 +787,7 @@
         },
         {
           "type": "ordered-checkpoints",
+          "stopProgramOnPass": true,
           "points": [
             {
               "xM": 1.04,
@@ -267,8 +798,7 @@
               "yM": 0.44
             }
           ],
-          "toleranceM": 0.03,
-          "stopProgramOnPass": true
+          "toleranceM": 0.03
         },
         {
           "type": "program-finished"
@@ -284,49 +814,253 @@
     "python_lists": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance", "turn_right"], "requiredFeatures": ["list-assignment", "for-loop", "print"], "requiredFunctionCalls": ["len"], "requiredVariableNames": ["route"], "requiredLoopIterableNames": ["route"] },
-        { "type": "ordered-checkpoints", "points": [{ "xM": 1.00, "yM": 0.55 }, { "xM": 1.00, "yM": 0.25 }, { "xM": 0.65, "yM": 0.25 }], "toleranceM": 0.10 },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance",
+            "turn_right"
+          ],
+          "requiredFeatures": [
+            "list-assignment",
+            "for-loop",
+            "print"
+          ],
+          "requiredFunctionCalls": [
+            "len"
+          ],
+          "requiredVariableNames": [
+            "route"
+          ],
+          "requiredLoopIterableNames": [
+            "route"
+          ]
+        },
+        {
+          "type": "ordered-checkpoints",
+          "points": [
+            {
+              "xM": 1.0,
+              "yM": 0.55
+            },
+            {
+              "xM": 1.0,
+              "yM": 0.25
+            },
+            {
+              "xM": 0.65,
+              "yM": 0.25
+            }
+          ],
+          "toleranceM": 0.1
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "telemetry": {
       "mode": "simulation-and-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance"], "requiredFeatures": ["string-assignment", "boolean-assignment", "division", "f-string", "print"], "requiredVariableNames": ["robot_name", "is_ready", "duration", "speed_cm_s"], "requiredMethodCallCounts": { "time": 2 } },
-        { "type": "move-distance-sequence", "steps": [{ "distanceCm": 40, "toleranceCm": 0.5 }] },
-        { "type": "stdout-regex", "validateSpeedReport": true, "pattern": "(?:^|\\n)STATUS:name=[^;\\n]+;dist=40(?:\\.0+)?;time=(?!0(?:\\.0+)?(?:;|$))[^;\\n]+;speed=(?!0(?:\\.0+)?(?:;|$))[^;\\n]+;ready=True(?:\\n|$)" },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance"
+          ],
+          "requiredFeatures": [
+            "string-assignment",
+            "boolean-assignment",
+            "division",
+            "f-string",
+            "print"
+          ],
+          "requiredVariableNames": [
+            "robot_name",
+            "is_ready",
+            "duration",
+            "speed_cm_s"
+          ],
+          "requiredMethodCallCounts": {
+            "time": 2
+          }
+        },
+        {
+          "type": "move-distance-sequence",
+          "steps": [
+            {
+              "distanceCm": 40,
+              "toleranceCm": 0.5
+            }
+          ]
+        },
+        {
+          "type": "stdout-regex",
+          "validateSpeedReport": true,
+          "pattern": "(?:^|\\n)STATUS:name=[^;\\n]+;dist=40(?:\\.0+)?;time=(?!0(?:\\.0+)?(?:;|$))[^;\\n]+;speed=(?!0(?:\\.0+)?(?:;|$))[^;\\n]+;ready=True(?:\\n|$)"
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "color_sensor_basics": {
       "mode": "simulation-and-lab",
-      "initialPose": { "xM": 1.27, "yM": 0.10, "headingRad": 1.570796327 },
+      "initialPose": {
+        "xM": 1.27,
+        "yM": 0.1,
+        "headingRad": 1.570796327
+      },
       "checks": [
-        { "type": "source-code", "requiredMethods": ["rgb"], "requiredAnyMethods": [["move_forward_distance", "move_forward_speed_distance"]], "requiredFeatures": ["for-loop", "f-string", "print"], "requiredRangeArguments": [6] },
-        { "type": "repeated-move-distance", "distanceCm": 13, "count": 5, "toleranceCm": 0.3 },
-        { "type": "sensor-read", "sensor": "color", "minimumReads": 6 },
-        { "type": "color-rgb-scan", "minimumScans": 6, "minimumDistinctColors": 3 },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "rgb"
+          ],
+          "requiredAnyMethods": [
+            [
+              "move_forward_distance",
+              "move_forward_speed_distance"
+            ]
+          ],
+          "requiredFeatures": [
+            "for-loop",
+            "f-string",
+            "print"
+          ],
+          "requiredRangeArguments": [
+            6
+          ]
+        },
+        {
+          "type": "repeated-move-distance",
+          "distanceCm": 13,
+          "count": 5,
+          "toleranceCm": 0.3
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "color",
+          "minimumReads": 6
+        },
+        {
+          "type": "color-rgb-scan",
+          "minimumScans": 6,
+          "minimumDistinctColors": 3
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "color_classification": {
       "mode": "simulation-and-lab",
-      "initialPose": { "xM": 1.27, "yM": 0.10, "headingRad": 1.570796327 },
+      "initialPose": {
+        "xM": 1.27,
+        "yM": 0.1,
+        "headingRad": 1.570796327
+      },
       "checks": [
-        { "type": "source-code", "requiredMethods": ["rgb"], "requiredAnyMethods": [["move_forward_distance", "move_forward_speed_distance"]], "requiredFeatures": ["for-loop", "if-statement", "elif-statement", "division", "f-string", "return-statement", "print"], "requiredFunctions": [{ "name": "detect_color_name", "parameterCounts": [3] }], "requiredFunctionCalls": ["detect_color_name"], "requiredRangeArguments": [6] },
-        { "type": "repeated-move-distance", "distanceCm": 13, "count": 5, "toleranceCm": 0.3 },
-        { "type": "color-classification-scan", "minimumScans": 6, "minimumDistinctColors": 3 },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "rgb"
+          ],
+          "requiredAnyMethods": [
+            [
+              "move_forward_distance",
+              "move_forward_speed_distance"
+            ]
+          ],
+          "requiredFeatures": [
+            "for-loop",
+            "if-statement",
+            "elif-statement",
+            "division",
+            "f-string",
+            "return-statement",
+            "print"
+          ],
+          "requiredFunctions": [
+            {
+              "name": "detect_color_name",
+              "parameterCounts": [
+                3
+              ]
+            }
+          ],
+          "requiredFunctionCalls": [
+            "detect_color_name"
+          ],
+          "requiredRangeArguments": [
+            6
+          ]
+        },
+        {
+          "type": "repeated-move-distance",
+          "distanceCm": 13,
+          "count": 5,
+          "toleranceCm": 0.3
+        },
+        {
+          "type": "color-classification-scan",
+          "minimumScans": 6,
+          "minimumDistinctColors": 3
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "concept_of_error": {
       "mode": "simulation-or-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["track_line", "run_motors_speed", "move_forward_distance", "stop"], "requiredFeatures": ["for-loop", "print"], "requiredFunctions": [{ "name": "diagnostic_sweep", "parameterCounts": [2] }], "requiredFunctionCalls": ["diagnostic_sweep"], "requiredRangeArguments": [5] },
-        { "type": "sensor-read", "sensor": "octoliner", "minimumReads": 10 },
-        { "type": "move-distance-sequence", "steps": [{ "distanceCm": 30 }] },
-        { "type": "stdout-count", "pattern": "(?:^|\\n)Error:", "minimumMatches": 10 },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "track_line",
+            "run_motors_speed",
+            "move_forward_distance",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "for-loop",
+            "print"
+          ],
+          "requiredFunctions": [
+            {
+              "name": "diagnostic_sweep",
+              "parameterCounts": [
+                2
+              ]
+            }
+          ],
+          "requiredFunctionCalls": [
+            "diagnostic_sweep"
+          ],
+          "requiredRangeArguments": [
+            5
+          ]
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "octoliner",
+          "minimumReads": 10
+        },
+        {
+          "type": "move-distance-sequence",
+          "steps": [
+            {
+              "distanceCm": 30
+            }
+          ]
+        },
+        {
+          "type": "stdout-count",
+          "pattern": "(?:^|\\n)Error:",
+          "minimumMatches": 10
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "upgraded_relay_controller": {
@@ -368,6 +1102,7 @@
         },
         {
           "type": "ordered-checkpoints",
+          "stopProgramOnPass": true,
           "points": [
             {
               "xM": 1.05,
@@ -382,8 +1117,7 @@
               "yM": 0.79
             }
           ],
-          "toleranceM": 0.1,
-          "stopProgramOnPass": true
+          "toleranceM": 0.1
         },
         {
           "type": "program-finished"
@@ -436,6 +1170,7 @@
         },
         {
           "type": "ordered-checkpoints",
+          "stopProgramOnPass": true,
           "points": [
             {
               "xM": 1.05,
@@ -450,8 +1185,7 @@
               "yM": 0.79
             }
           ],
-          "toleranceM": 0.1,
-          "stopProgramOnPass": true
+          "toleranceM": 0.1
         },
         {
           "type": "program-finished"
@@ -506,6 +1240,7 @@
         },
         {
           "type": "ordered-checkpoints",
+          "stopProgramOnPass": true,
           "points": [
             {
               "xM": 1.05,
@@ -520,8 +1255,7 @@
               "yM": 0.79
             }
           ],
-          "toleranceM": 0.1,
-          "stopProgramOnPass": true
+          "toleranceM": 0.1
         },
         {
           "type": "program-finished"
@@ -531,64 +1265,376 @@
     "art_of_debugging": {
       "mode": "simulation-or-lab",
       "timeoutSec": 60,
-      "initialPose": { "xM": 0.50, "yM": 0.84, "headingRad": 0 },
+      "initialPose": {
+        "xM": 0.5,
+        "yM": 0.84,
+        "headingRad": 0
+      },
       "checks": [
-        { "type": "source-code", "requiredMethods": ["set_sensitivity", "analog_read_all", "track_line", "run_motors_speed", "stop"], "requiredFeatures": ["while-true-loop", "if-statement", "break-statement", "multiplication", "addition", "subtraction", "print"], "requiredFunctionCalls": ["max", "int"], "requiredVariableNames": ["base_speed", "kp"] },
-        { "type": "sensor-read", "sensor": "octoliner", "minimumReads": 10 },
-        { "type": "ordered-checkpoints", "points": [{ "xM": 0.80, "yM": 0.79 }, { "xM": 1.05, "yM": 0.40 }], "toleranceM": 0.10, "stopProgramOnPass": true },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "set_sensitivity",
+            "analog_read_all",
+            "track_line",
+            "run_motors_speed",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "while-true-loop",
+            "if-statement",
+            "break-statement",
+            "multiplication",
+            "addition",
+            "subtraction",
+            "print"
+          ],
+          "requiredFunctionCalls": [
+            "max",
+            "int"
+          ],
+          "requiredVariableNames": [
+            "base_speed",
+            "kp"
+          ]
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "octoliner",
+          "minimumReads": 10
+        },
+        {
+          "type": "ordered-checkpoints",
+          "points": [
+            {
+              "xM": 0.8,
+              "yM": 0.79
+            },
+            {
+              "xM": 1.05,
+              "yM": 0.4
+            }
+          ],
+          "toleranceM": 0.1,
+          "stopProgramOnPass": true
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "hardware_safety_net": {
       "mode": "simulation-or-lab",
       "timeoutSec": 20,
       "checks": [
-        { "type": "source-code", "requiredMethods": ["run_motors_speed", "stop"], "requiredFeatures": ["try-statement", "except-zero-division", "return-statement", "for-loop", "f-string", "print"], "requiredFunctions": [{ "name": "detect_color_name", "parameterCounts": [3] }], "requiredFunctionCalls": ["detect_color_name"] },
-        { "type": "independent-wheel-control" },
-        { "type": "stdout-count", "pattern": "(?:^|\\n)Sector #", "minimumMatches": 10 },
-        { "type": "stdout-count", "pattern": "ANALYSIS: Unknown", "minimumMatches": 4 },
-        { "type": "stdout-regex", "pattern": "(?:^|\\n)Survey Complete(?:\\n|$)" },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "run_motors_speed",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "try-statement",
+            "except-zero-division",
+            "return-statement",
+            "for-loop",
+            "f-string",
+            "print"
+          ],
+          "requiredFunctions": [
+            {
+              "name": "detect_color_name",
+              "parameterCounts": [
+                3
+              ]
+            }
+          ],
+          "requiredFunctionCalls": [
+            "detect_color_name"
+          ]
+        },
+        {
+          "type": "independent-wheel-control"
+        },
+        {
+          "type": "stdout-count",
+          "pattern": "(?:^|\\n)Sector #",
+          "minimumMatches": 10
+        },
+        {
+          "type": "stdout-count",
+          "pattern": "ANALYSIS: Unknown",
+          "minimumMatches": 4
+        },
+        {
+          "type": "stdout-regex",
+          "pattern": "(?:^|\\n)Survey Complete(?:\\n|$)"
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "code_clinic": {
       "mode": "simulation-or-lab",
       "timeoutSec": 60,
-      "initialPose": { "xM": 0.50, "yM": 0.84, "headingRad": 0 },
+      "initialPose": {
+        "xM": 0.5,
+        "yM": 0.84,
+        "headingRad": 0
+      },
       "checks": [
-        { "type": "source-code", "requiredMethods": ["set_sensitivity", "analog_read_all", "track_line", "rgb", "run_motors_speed", "stop"], "requiredFeatures": ["while-true-loop", "try-statement", "return-statement", "multiplication"], "requiredFunctions": [{ "name": "get_mineral_color", "parameterCounts": [0] }, { "name": "calculate_steering", "parameterCounts": [1] }, { "name": "apply_movement", "parameterCounts": [1] }], "requiredFunctionCalls": ["get_mineral_color", "calculate_steering", "apply_movement"], "requiredVariableNames": ["SENSITIVITY", "LINE_THRESHOLD", "BASE_SPEED", "KP"] },
-        { "type": "sensor-read", "sensor": "octoliner", "minimumReads": 10 },
-        { "type": "sensor-read", "sensor": "color", "minimumReads": 1 },
-        { "type": "minimum-distance", "valueCm": 30 },
-        { "type": "ordered-checkpoints", "points": [{ "xM": 0.80, "yM": 0.79 }, { "xM": 1.05, "yM": 0.40 }, { "xM": 0.60, "yM": 0.20 }], "toleranceM": 0.10, "stopProgramOnPass": true },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "set_sensitivity",
+            "analog_read_all",
+            "track_line",
+            "rgb",
+            "run_motors_speed",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "while-true-loop",
+            "try-statement",
+            "return-statement",
+            "multiplication"
+          ],
+          "requiredFunctions": [
+            {
+              "name": "get_mineral_color",
+              "parameterCounts": [
+                0
+              ]
+            },
+            {
+              "name": "calculate_steering",
+              "parameterCounts": [
+                1
+              ]
+            },
+            {
+              "name": "apply_movement",
+              "parameterCounts": [
+                1
+              ]
+            }
+          ],
+          "requiredFunctionCalls": [
+            "get_mineral_color",
+            "calculate_steering",
+            "apply_movement"
+          ],
+          "requiredVariableNames": [
+            "SENSITIVITY",
+            "LINE_THRESHOLD",
+            "BASE_SPEED",
+            "KP"
+          ]
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "octoliner",
+          "minimumReads": 10
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "color",
+          "minimumReads": 1
+        },
+        {
+          "type": "minimum-distance",
+          "valueCm": 30
+        },
+        {
+          "type": "ordered-checkpoints",
+          "points": [
+            {
+              "xM": 0.8,
+              "yM": 0.79
+            },
+            {
+              "xM": 1.05,
+              "yM": 0.4
+            },
+            {
+              "xM": 0.6,
+              "yM": 0.2
+            }
+          ],
+          "toleranceM": 0.1,
+          "stopProgramOnPass": true
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "navigation": {
       "mode": "simulation-and-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance"], "requiredAnyMethods": [["turn_left_angle", "turn_right_angle"]], "requiredFeatures": ["int-assignment"], "minimumCommentCount": 2 },
-        { "type": "navigation-sequence", "steps": [{ "type": "move-distance", "distanceCm": 20 }, { "type": "turn", "angleDeg": 45 }, { "type": "move-distance", "distanceCm": 40 }, { "type": "turn", "angleDeg": -45 }, { "type": "move-distance", "distanceCm": 20 }, { "type": "turn", "angleDeg": -90 }, { "type": "move-distance", "distanceCm": 40 }] },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance"
+          ],
+          "requiredAnyMethods": [
+            [
+              "turn_left_angle",
+              "turn_right_angle"
+            ]
+          ],
+          "requiredFeatures": [
+            "int-assignment"
+          ],
+          "minimumCommentCount": 2
+        },
+        {
+          "type": "navigation-sequence",
+          "steps": [
+            {
+              "type": "move-distance",
+              "distanceCm": 20
+            },
+            {
+              "type": "turn",
+              "angleDeg": 45
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 40
+            },
+            {
+              "type": "turn",
+              "angleDeg": -45
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 20
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 40
+            }
+          ]
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "perimeter": {
       "mode": "simulation-and-lab",
       "checks": [
-        { "type": "source-code", "requiredMethods": ["move_forward_distance", "turn_right"], "requiredFeatures": ["for-loop"], "requiredRangeArguments": [4], "requiredVariableNames": ["side_length"] },
-        { "type": "navigation-sequence", "steps": [{ "type": "move-distance", "distanceCm": 30 }, { "type": "turn", "angleDeg": -90 }, { "type": "move-distance", "distanceCm": 30 }, { "type": "turn", "angleDeg": -90 }, { "type": "move-distance", "distanceCm": 30 }, { "type": "turn", "angleDeg": -90 }, { "type": "move-distance", "distanceCm": 30 }, { "type": "turn", "angleDeg": -90 }] },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "move_forward_distance",
+            "turn_right"
+          ],
+          "requiredFeatures": [
+            "for-loop"
+          ],
+          "requiredRangeArguments": [
+            4
+          ],
+          "requiredVariableNames": [
+            "side_length"
+          ]
+        },
+        {
+          "type": "navigation-sequence",
+          "steps": [
+            {
+              "type": "move-distance",
+              "distanceCm": 30
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 30
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 30
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            },
+            {
+              "type": "move-distance",
+              "distanceCm": 30
+            },
+            {
+              "type": "turn",
+              "angleDeg": -90
+            }
+          ]
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "visual_telemetry": {
       "mode": "simulation-and-lab",
       "timeoutSec": 20,
       "checks": [
-        { "type": "source-code", "requiredMethods": ["set_sensitivity", "analog_read_all", "run_motors_speed", "stop", "on", "off"], "requiredFeatures": ["while-true-loop", "if-statement", "break-statement", "for-loop"], "requiredIndexAccesses": [3, 4], "requiredRangeArguments": [3] },
-        { "type": "sensor-read", "sensor": "octoliner", "minimumReads": 2 },
-        { "type": "line-detected-stop", "minimumDistanceCm": 1 },
-        { "type": "gpio-pulse-sequence", "pin": 15, "minimumPulses": 3, "minimumOnDurationSec": 0.9, "maximumOnDurationSec": 1.1 },
-        { "type": "program-finished" }
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "set_sensitivity",
+            "analog_read_all",
+            "run_motors_speed",
+            "stop",
+            "on",
+            "off"
+          ],
+          "requiredFeatures": [
+            "while-true-loop",
+            "if-statement",
+            "break-statement",
+            "for-loop"
+          ],
+          "requiredIndexAccesses": [
+            3,
+            4
+          ],
+          "requiredRangeArguments": [
+            3
+          ]
+        },
+        {
+          "type": "sensor-read",
+          "sensor": "octoliner",
+          "minimumReads": 2
+        },
+        {
+          "type": "line-detected-stop",
+          "minimumDistanceCm": 1
+        },
+        {
+          "type": "gpio-pulse-sequence",
+          "pin": 15,
+          "minimumPulses": 3,
+          "minimumOnDurationSec": 0.9,
+          "maximumOnDurationSec": 1.1
+        },
+        {
+          "type": "program-finished"
+        }
       ]
     },
     "adaptive_racing": {

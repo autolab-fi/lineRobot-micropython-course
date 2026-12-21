@@ -69,11 +69,13 @@ You will write an upgraded autonomous line-following program. The rover must use
 4. **Steering Logic:** If the line is successfully detected (`else:`), use an `if / elif / else` block to check the `position` variable:
    * If `< -0.3`: Turn Left (e.g., Left: `5`, Right: `25`)
    * If `> 0.3`: Turn Right (e.g., Left: `25`, Right: `5`)
-   * Otherwise: Drive Straight (e.g., `20`, `20`)
+   * Otherwise, drive straight with both motors set to `23`.
+
+Start with `robot.run_motors_speed(23, 23)` on straight sections. This gives the rover more time to finish before the 70-second safety stop on the physical robot. Keep the turn speeds at `5` and `25`. If your existing solution uses `20` on both motors and reaches all three checkpoints in order, you can keep it.
 
 A brief weak reading can occur at the edge of the line. Keep the starter filter unchanged and resume steering when the line returns.
 
-Finish before the automatic safety stop at 70 seconds. Moving away from the start alone does not complete the route. Watch how much cleaner your steering logic has become!
+Follow the line through all three checkpoints in order. Moving away from the start alone does not complete the route.
 
 ## Conclusion
 Mission accomplished! You have successfully modernized your autonomous control system.

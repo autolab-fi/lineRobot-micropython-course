@@ -58,8 +58,8 @@ Write a Proportional Control loop to navigate the track. You will replace your b
    * `base_speed = 20`
    * `kp = 25` (This is our starting guess for the Proportional Coefficient).
 3. **The Loop:** Inside your `while True:` loop:
-   * Read the `position` from the sensor.
-   * Include the Failsafe from the previous mission to protect the software.
+   * Read `sensor_array = octoliner.analog_read_all()`, wait `time.sleep(0.01)`, then read `position = octoliner.track_line()`.
+   * Count consecutive readings with `max(sensor_array) < 700`. Reset the counter when the line returns. On the fifth weak reading call `robot.stop()` and `break`.
    * If the data is valid (`else:`), perform the P-Controller math:
      * Calculate `P` by multiplying `kp` and `position`.
      * Calculate `left_speed` and `right_speed`. *(Note: Wrap your final math in `int()` like this: `int(base_speed + P)` to ensure the motor function receives whole numbers).*
@@ -76,3 +76,5 @@ Look at your code: you replaced complicated logical conditions with pure, elegan
 However, you might notice it still isn't *perfect*. Maybe it turns a little too sluggishly, or maybe it shakes a bit on the straightaways. In the next mission, we will reduce forward speed when the error grows, giving the rover more time to turn.
 
 > **Important:** Save your standard P-Controller math. You will need to copy and paste this into your next mission.
+
+**Robot check** — Reach the three checkpoints in order within 70 seconds. With valid controller code, the robot awards 0, 33, 66 or 100 points for zero, one, two or three checkpoints. Start with a loss threshold of 700. If you calibrate it, use a number greater than 0 and less than 1024. Keep the five-reading filter.

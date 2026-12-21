@@ -83,3 +83,5 @@ Mission accomplished! You have successfully modernized your autonomous control s
 By using the raw analog data for your failsafe, your software is protected from driving blindly in circles. By using the Error value for steering, you reduced a massive block of individual sensor checks into just three clean lines of logic.
 
 However, the rover still wobbles because it uses hard, fixed-speed turns. In the next mission, we will finally use the Error value to calculate exactly *how hard* the robot needs to turn. Get ready for the Proportional Controller!
+
+**Robot check** — Reach the three checkpoints in order within 70 seconds. With valid controller code, the robot awards 0, 33, 66 or 100 points for zero, one, two or three checkpoints. Start with a loss threshold of 700. If you calibrate it, use a number greater than 0 and less than 1024. Keep the five-reading filter.

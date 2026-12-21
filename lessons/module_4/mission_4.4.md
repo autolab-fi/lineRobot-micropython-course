@@ -58,7 +58,7 @@ Your task is to upgrade your Linear Scanner from the previous mission. You will 
 1. Set up the hardware: Initialize the `Robot` and the `tcs3472` color sensor on the I2C bus.
 2. Complete the `detect_color_name(r, g, b)` function:
     * Math: Calculate the `total` light, and then divide each color by the total to find `r_ratio`, `g_ratio`, and `b_ratio`.
-    * Logic: Fill in the `if/elif` statements. *Hint: Start with `r_ratio > 0.5` for red and `g_ratio > 0.4` for green. Compare these with your raw readings and adjust if needed.
+    * Complete the `if/elif` branches. Start with `r_ratio > 0.50` for red and `g_ratio > 0.40` for green. Compare those thresholds with your measurements from Mission 4.3. On the grey floor, red can account for 48% of the total, so a threshold of 0.45 can label the floor as red.
 3. Build the Smart Scanner: Add your previous scanning loop from Mission 4.3 below the function, add small changes inside the loop:
     * Call the function: after reading the `r, g, b` values, pass them into your new function: `color_name = detect_color_name(r, g, b)`.
     * Keep the six readings and five 13 cm movements at 40% speed from Mission 4.3, including the sensor settling delays. Read the starting green zone, the lunar floor and the red zone; do not move after the last reading.

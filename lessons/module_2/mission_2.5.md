@@ -64,7 +64,7 @@ Your task is to find the perfect "pulse" for your robot to make it drive almost 
 
 **Requirements:**
 1. **Reset:** At the very beginning of your code, reset both encoders to **0**.
-2. **Calibration:** Experiment with the PWM value and the `time.sleep` duration to get the encoder readings for both wheels between **310 and 360 degrees**.
+2. **Calibration:** Experiment with the PWM value and the `time.sleep` duration to get the encoder readings for both wheels between **305 and 365 degrees**. Aim for about 335°. The rover must move 16–22 cm. Use 360 degrees per revolution in your calculation.
 3. **Stopping:** **Do not use `robot.stop()`**. Instead, use `robot.stop_motor_left()` and `robot.stop_motor_right()` to keep the encoder data visible.
 4. **Distance Calculation:** Use the math library to calculate how many centimeters the robot traveled based on the left wheel's degrees.
 5. **Output:** Wait briefly for both wheels to settle, then print the measured values with the labels `Encoder degrees left:`, `Encoder degrees right:` and `Distance in cm:`. Tune the pulse separately in the simulator and on the robot.

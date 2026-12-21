@@ -65,6 +65,10 @@ Start facing right. Visit all four checkpoints in order. Write **at least three 
 Start ── 20 cm ──> 1             4
 ```
 
+## Physical verification
+
+On either rover, pass closer than 6 cm to each target in order. At the fourth target, stay within 6 cm and hold still for at least 0.75 seconds. The camera checks the route, so two consecutive 45° turns can replace a 90° turn.
+
 ## Check your work
 
 Practise one segment at a time. At checkpoint 4 the rover should be level with its starting point and facing down. Submit the full route for grading.

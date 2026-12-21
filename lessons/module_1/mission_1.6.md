@@ -54,8 +54,8 @@ robot.turn_left_angle(turn_angle)
 
 Keep the rover in place and make these three turns in order.
 
-1. Turn right by 90° using the standard right turn.
-2. Turn left by 90° using the standard left turn. The rover should face its original direction again.
+1. Turn right by 90° using `turn_right()` or `turn_right_angle(90)`.
+2. Turn left by 90° using `turn_left()` or `turn_left_angle(90)`. The rover should face its original direction again.
 3. Store **145** in a variable and pass that variable to `turn_left_angle()` for the final left turn.
 
 ## Check your work

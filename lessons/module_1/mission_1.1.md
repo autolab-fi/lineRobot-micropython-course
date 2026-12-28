@@ -48,15 +48,15 @@ Drag the dividers to resize panels. **Reset** in the header restores the layout.
 
 ## Assignment
 
-The Editor already contains a diagnostic program. Read the four commands that start with `rover.` before you run it. Where do you expect the rover to finish, and which way will it face?
+1. Read the starter program and predict where the rover will finish. Select **Test in simulator**. The example drives 15 cm forward and back, turns left and right, then prints `DIAGNOSTIC COMPLETE. SYSTEMS NOMINAL.`
+2. Try a change. For example, put `#` before `rover.turn_right()`. Which way does the rover face now? You can change the distances, turns and printed messages. Keep movements short and stay inside the arena.
+3. Choose **Check in simulator** or **Verify on robot**. To pass, move at least **3 cm** from the starting point or turn at least **15°** from the starting direction, and finish without errors within **20 seconds**. Returning to the start is fine. No particular route or printed message is required.
 
-1. Select **Test in simulator** to practise. Watch the rover travel 15 cm forward and 15 cm backward, then turn 90° left and 90° right.
-2. Compare the final position and heading with the start. The rover should return close to its starting pose. Check **Output** for the two test messages and `DIAGNOSTIC COMPLETE. SYSTEMS NOMINAL.`
-3. Submit the supplied program with **Check in simulator** or **Verify on robot**. For a physical run, wait for the queue and compare the recording with your prediction. Check the verification result for your grade.
+The simulator tracks the rover's motion. In the physical lab, the camera needs to see the movement clearly. Check **Output** for the result.
 
 If the diagnostic is missing, save a copy of any edits you want to keep before restoring the starter code with **Reset** in the Editor.
 
-The simulator checks the diagnostic sequence and its final message. The physical check verifies the submitted commands and waits for the completion message. Across the course, 20 core activities accept either target and nine require physical verification. Read the **Completion** line in each lesson.
+Across the course, 20 core activities accept either target and nine require physical verification. Read the **Completion** line in each lesson.
 
 ![HAMK simulator view for practising robot movement](https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/images/module-1/hamk-simulator-20261009.png)
 

@@ -440,15 +440,19 @@
     },
     "concept_of_error": {
       "reference": "solutions/module_5/concept_of_error_reference.py",
-      "guidanceUpdated": "2026-12-13",
+      "guidanceUpdated": "2026-12-30",
       "physicalValidation": {
-        "status": "passed",
-        "date": "2026-10-09",
-        "submissionId": 22059,
-        "referenceSha256": "a17f816abf90d69a9b2a233a91e76a582b322d226e7cf7db3454658d753e5583"
+        "status": "pending",
+        "previousReference": {
+          "status": "passed",
+          "date": "2026-10-09",
+          "submissionId": 22059,
+          "referenceSha256": "a17f816abf90d69a9b2a233a91e76a582b322d226e7cf7db3454658d753e5583"
+        }
       },
       "commonMistakes": [
-        "Use move_forward_distance(30). The camera accepts a displacement of 25–35 cm to allow for physical variation."
+        "Use move_forward_distance(30). The camera accepts a displacement of 25–35 cm to allow for physical variation.",
+        "The student supplies the loop, comparison and counter. Reset once per sweep and count repeated positive samples. Zero is not positive."
       ],
       "parameters": {
         "startXCm": 104,
@@ -490,15 +494,19 @@
     },
     "proportional_control": {
       "reference": "solutions/module_5/proportional_control_reference.py",
-      "guidanceUpdated": "2026-12-13",
+      "guidanceUpdated": "2026-12-30",
       "physicalValidation": {
-        "status": "passed",
-        "date": "2026-10-09",
-        "submissionId": 22067,
-        "referenceSha256": "48c2a7adc580e51737e8f20b77ecd6a1f5c47bd9eefaa831e6aa341ef0cc8a6a"
+        "status": "pending",
+        "previousReference": {
+          "status": "passed",
+          "date": "2026-10-09",
+          "submissionId": 22067,
+          "referenceSha256": "48c2a7adc580e51737e8f20b77ecd6a1f5c47bd9eefaa831e6aa341ef0cc8a6a"
+        }
       },
       "commonMistakes": [
-        "Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames."
+        "Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames.",
+        "The starter supplies steer(position). Ask where the loop resets lost_readings on a strong signal. Stop on the fifth consecutive reading below 700."
       ],
       "parameters": {
         "sensitivity": 245,

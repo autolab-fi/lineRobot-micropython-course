@@ -9,7 +9,7 @@ walkthrough: steering
 
 # Proportional Control
 
-Guide the rover through three checkpoints. A small error needs a gentle turn. A larger error needs a sharper turn.
+Guide the rover around one full lap. A small error needs a gentle turn. A larger error needs a sharper turn.
 
 ## How steering works
 
@@ -34,6 +34,6 @@ The position can repeat when the line disappears. Check the strongest raw readin
 3. If `max(sensor_array) < 700`, add one to the counter. On the fifth consecutive weak reading, call `robot.stop()`, use `print("Lost:", lost_readings)` and `break`. Skip steering during weak readings.
 4. Otherwise, reset the counter to zero and call `steer(position)`. Put `time.sleep(0.01)` at the bottom of the loop, outside both branches.
 
-**Finish.** Reach all three checkpoints in order. The check ends at the third. The log samples the requested left and right speeds. You do not need to lose the line to finish.
+**Finish.** Follow **1 → 2 → 3 → 4 → 1**. Point 1 marks both start and finish. Yellow marks the next target. Return to 1 after point 4 to finish. The four markers guide your lap. The score still uses three route checks, so 3/3 means a full lap. The log samples the requested left and right speeds. You do not need to lose the line to finish.
 
 **Completion:** Pass **Check in simulator** or **Verify on robot**.

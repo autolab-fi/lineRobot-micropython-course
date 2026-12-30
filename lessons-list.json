@@ -276,7 +276,7 @@
                 "url": "https://raw.githubusercontent.com/autolab-fi/lineRobot-micropython-course/main/lessons/module_5/mission_5.3.md",
                 "sn": 29,
                 "name": "Proportional Control",
-                "description": "Follow three checkpoints and stop after five consecutive weak signals.",
+                "description": "Follow a full lap through markers 1, 2, 3, 4 and back to 1. Stop after five consecutive weak signals.",
                 "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(245)\n\nbase_speed = 20\nkp = 25\n\n# Provided steering and display API\ndef steer(position):\n    correction = kp * position\n    left_speed = int(base_speed + correction)\n    right_speed = int(base_speed - correction)\n    robot.run_motors_speed(left_speed, right_speed)\n    now = time.ticks_ms()\n    if abs(now - display[0]) >= 300:\n        print(\"Drive:\", position, left_speed, right_speed)\n        display[0] = now\n\ndisplay = [-300]\n\n# TODO: Initialise the loss counter. Write the control loop.\n# Read both signals, count or reset, stop or steer.\n"
             },
             {
